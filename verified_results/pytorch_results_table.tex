@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Separate PyTorch VAE run with unchanged NumPy linear baselines. Participant-macro reconstruction RMSE in recorded arbitrary pupil units; lower is better. This table does not replace the frozen NumPy reference experiment.}
+\label{tab:pytorch-run}
+\begin{tabular}{llrrr}
+\hline
+Model & Framework & Train & Validation & Test \\
+\hline
+Masked rank 4 & NumPy & 88.627 & 120.072 & 105.481 \\
+PPCA & NumPy & 88.350 & 119.584 & 105.103 \\
+VAE seed 17 & PyTorch & 114.077 & 158.476 & 142.601 \\
+VAE seed 29 & PyTorch & 112.261 & 157.290 & 141.611 \\
+VAE seed 43 & PyTorch & 118.632 & 159.360 & 154.055 \\
+\hline
+\end{tabular}
+\end{table}

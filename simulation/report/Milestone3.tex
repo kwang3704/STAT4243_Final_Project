@@ -1,0 +1,176 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=.85in]{geometry}
+\usepackage{microtype,amsmath,amssymb,bm,graphicx,booktabs,tabularx,array,enumitem}
+\usepackage[hidelinks]{hyperref}\usepackage{caption,titlesec,fancyhdr}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small STAT GU4243 \quad Milestone 3}\fancyhead[R]{\small Curry, Wang, and Biswas}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}\setlength{\headheight}{14pt}
+\newcommand{\N}{\mathcal N}\newcommand{\E}{\mathbb E}\newcommand{\RMSE}{\operatorname{RMSE}}
+\title{\vspace{-1.2cm}\textbf{Pupil Dynamics Modeling}\\[5pt]\large Milestone 3 Preliminary Results}
+\author{Mariya Curry \qquad Kevin J. Wang \qquad Rohit Biswas\\\small Columbia University, STAT GU4243}
+\date{November 23, 2026}
+\begin{document}\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Pupil Dynamics Modeling}\\[4pt]
+{\large Milestone 3 Preliminary Results}\\[6pt]
+Mariya Curry \quad Kevin J. Wang \quad Rohit Biswas\\[2pt]
+{\small STAT GU4243 \quad November 23, 2026}
+\end{center}
+\section{Joint method}
+We combine an input-driven state-space model (SSM) with a VAE residual correction and compare it with linear and neural baselines. The experiment uses simulated pupil data; the partners' original code and processed StudyForrest data were unavailable.
+
+\textbf{Contributions from Milestone 2.}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \textbf{Mariya Curry:} observation masks, 80\% window coverage, training-only scaling, participant-macro evaluation, masked rank-four and MLP VAE baselines.
+\item \textbf{Kevin J. Wang:} four-dimensional CNN VAE, residual correction network, and amplitude, slope, and autocorrelation diagnostics.
+\item \textbf{Rohit Biswas:} temporal decomposition, context/event inputs, Kalman filtering and smoothing, artificial-gap evaluation, predictive density, and calibration checks.
+\end{itemize}
+
+\subsection{Temporal model}
+Each 16-second window contains $\bm x_i\in\mathbb R^{160}$ at 10 Hz. Native mask $\bm m_i$ records valid samples; artificial gap mask $\bm g_i\leq\bm m_i$ leaves visible mask $\bm o_i=\bm m_i\odot(1-\bm g_i)$. The SSM is
+\begin{align}
+\bm a_t&=F\bm a_{t-1}+\bm w_t, &\bm w_t&\sim\N(\bm0,Q),\\
+x_t&=\bm1^\top\bm a_t+\bm d_t^\top\bm\gamma+\epsilon_t, &\epsilon_t&\sim\N(0,r).
+\end{align}
+The states represent an offset, slow drift, and fast fluctuations. We use $F=\operatorname{diag}(1,e^{-0.1/60},\phi_f)$, $Q=\operatorname{diag}(0,q_s,q_f)$, offset prior variance one, and stationary initial drift/fast variances. L-BFGS-B fits $\phi_f,q_s,q_f,r$ under the nuisance-only model; input variants share this covariance and fit coefficients by Kalman-whitened generalized least squares.
+
+The design $\bm d_t$ contains three context contrasts smoothed with a 2-second time constant and five event-response cascade terms:
+\begin{equation}
+c_{1,t}=\rho c_{1,t-1}+(1-\rho)u_t,\qquad
+c_{k,t}=\rho c_{k,t-1}+(1-\rho)c_{k-1,t-1},\qquad \rho=e^{-0.1/0.3}.
+\end{equation}
+SSM0 excludes inputs; SSM-S uses sustained inputs, SSM-T transient inputs, and SSM-ST both. Missing observations skip filter updates. An RTS smoother estimates the latent signal $\bm b_i$ from visible measurements.
+
+This adaptation replaces Rohit's whole-story AR(2) model with window-level AR(1) dynamics and fixed pathway time constants. All imputers receive the same 16-second measurement context. SSM-ST and the hybrid also receive known stimulus inputs; SSM0 controls for their absence.
+
+\subsection{VAE correction}
+A four-dimensional residual VAE encodes visible residuals $\bm r_i=\bm x_i-\bm b_i$. The hybrid estimate is
+\begin{equation}
+\widehat{\bm x}_i=\bm b_i+\lambda f_\theta\!\left(\bm\mu_\phi(\bm r_i\odot\bm o_i,\bm o_i)\right),
+\qquad\lambda\in\{0,0.25,0.5,0.75,1\}.
+\end{equation}
+Validation participant-macro gap RMSE selects $\lambda$. We also evaluate $\lambda=1$ and the SSM alone.
+
+The CNN encoder has channels $2\to8\to16$, kernel 5, stride 2, padding 2, and ReLU; its decoder maps $4\to64\to320$ Gaussian means/scales (26,992 parameters). The MLP baseline uses tanh networks $320\to32\to(\mu_4,\ell_4)$ and $4\to32\to160$ with scalar observation variance (15,977 parameters). Neural training hides artificial gaps from both stages but scores all originally observed training samples. The loss is summed Gaussian negative log likelihood plus KL with weight one. Adam uses learning rate $10^{-3}$, batch size 64, gradient limit 10, a 160-epoch cap, and patience 25. Checkpoints minimize pooled validation gap RMSE. The hybrid supplies point predictions; no joint likelihood or calibrated hybrid intervals are fitted.
+
+\clearpage
+\section{Experimental design and metrics}
+\subsection{Simulation and splits}
+Three datasets (seeds 17, 53, 91) each contain 24 participants and four 192-second recordings at 10 Hz. The generator includes:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item Participant offsets (SD 0.6), context contrasts $(0,0.35,-0.25,0.15)$ with participant deviations (SD 0.07), and four randomly ordered 48-second episodes with 4-second response smoothing.
+\item Episode transitions and additional events separated by $6+\operatorname{Exponential}(14)$ seconds. Transients follow $(t/0.93)^{10.1}e^{10.1(1-t/0.93)}$, scaled by participant gains $\N(0.6,0.12^2)$.
+\item Slow AR drift with 100-second time constant and innovation SD 0.014; fast AR(2) noise with coefficients $(1.3,-0.42)$ and innovation SD 0.025.
+\item Student-$t_4$ observation noise, story-specific scales 0.035--0.065, 0.2\% additional $\pm1.5$ outliers, and independent missing bursts/dropouts.
+\end{itemize}
+Retain nonoverlapping 160-sample windows with at least 80\% coverage. Retained-window missingness is 9.8--10.1\%. A fixed permutation (seed 2026) assigns 16/4/4 participants to training/validation/testing. Training and tuning use story indices 0--2; index 3 is reserved for story-index and double holdouts. Scaling uses observed training values only, without window centering. Neural seeds are 17 and 29.
+
+Each eligible test window has a fully observed 44-sample stretch. A common center defines 0.5-, 1-, 2-, and 4-second gaps with visible flanks. All methods hide and score identical targets. There are 330 primary test gaps per length across the three datasets. Native missing values are never scored.
+
+The nine imputers are interpolation, masked rank-four ALS (80 updates), PPCA EM (100 updates), MLP VAE, CNN VAE, SSM0, SSM-ST, and two hybrid variants. SSM-S and SSM-T are additional forecasting ablations.
+
+\subsection{Metrics}
+For participant $p$, gap length $L$, and hidden positions $G_i$,
+\begin{equation}
+R_{p,L}=\sqrt{\frac{\sum_{i\in p}\sum_{t\in G_i}(x_{it}-\widehat x_{it})^2}{\sum_{i\in p}|G_i|}}.
+\end{equation}
+Average neural seeds within participant/length, then weight participants, gap lengths, and simulator datasets equally. Paired improvement is baseline RMSE minus hybrid RMSE. Descriptive 95\% intervals use 10,000 hierarchical bootstrap draws: resample datasets, then participants. With three datasets and four primary test participants each, these intervals are exploratory and not multiplicity-adjusted.
+
+For SSM variants, report one-step log density, 90\% interval coverage, and lag-one standardized-innovation correlation. Predictions precede target observations. For full noisy prior samples, report amplitude and slope Wasserstein-1 distances and mean absolute ACF discrepancy at 0.1, 1, and 3 seconds. SSM samples condition on known inputs; PPCA/VAE samples are unconditional. Generation checks concern these components, not the hybrid.
+
+\subsection{Success criteria}
+\begin{enumerate}[leftmargin=*,label=\textbf{C\arabic*.},itemsep=2pt,topsep=3pt]
+\item Hybrid gap RMSE below interpolation and PPCA, with paired intervals excluding zero.
+\item Improvement over SSM-ST, with an interval excluding zero and consistent direction across datasets, to establish added VAE value.
+\item SSM-ST predictive-density improvement over SSM0 with an interval excluding zero; positive decisions in at most one of five null datasets.
+\item Nominal 90\% one-step coverage between 87\% and 93\%.
+\item Slope and ACF generation discrepancies no worse than PPCA; inspect amplitude fidelity separately.
+\end{enumerate}
+
+\clearpage
+\section{Results}
+
+
+\begin{table}[htbp]\centering\small
+\caption{Held-out participant gap RMSE in standardized units. Mean weights the four gap lengths equally.}\label{tab:gaps}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & 0.5 s & 1 s & 2 s & 4 s & Mean\\\midrule
+Interpolation & 0.1622 & 0.1914 & 0.2364 & 0.2967 & 0.2217\\
+Masked rank four & 0.2212 & 0.2384 & 0.2556 & 0.2861 & 0.2503\\
+PPCA & 0.2194 & 0.2358 & 0.2497 & 0.2676 & 0.2431\\
+MLP VAE & 0.2369 & 0.2471 & 0.2567 & 0.2769 & 0.2544\\
+CNN VAE & 0.2822 & 0.2847 & 0.2764 & 0.2994 & 0.2857\\
+SSM0 nuisance & 0.1608 & 0.1912 & 0.2202 & 0.2450 & 0.2043\\
+SSM-ST inputs & 0.1472 & 0.1611 & 0.1727 & 0.1922 & 0.1683\\
+Hybrid ($\lambda=1$) & 0.1482 & 0.1621 & 0.1735 & 0.1929 & 0.1692\\
+Hybrid (validated $\lambda$) & 0.1472 & 0.1611 & 0.1727 & 0.1922 & 0.1683\\
+\bottomrule\end{tabular}
+\end{table}
+
+
+The hybrid reduces mean gap RMSE by 24.1\% versus interpolation and 30.8\% versus PPCA (C1). Paired improvements are 0.0534 [0.0352, 0.0699] and 0.0748 [0.0393, 0.1128].
+
+It does not improve on SSM-ST: the paired difference is $-0.0000018$ [$-0.0000313$, $0.0000295$] (C2 fails). Validation selects $\lambda=0$ in four of six fits and 0.25 in two. The unshrunk hybrid is slightly worse.
+
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{comparison.pdf}
+\caption{Left: hidden-gap RMSE; the hybrid and SSM-ST overlap. Right: observed and full prior-sample autocorrelation.}\end{figure}
+
+
+On the synthetic story-index test, hybrid/SSM-ST RMSE is 0.1805, versus 0.2321 for interpolation and 0.2413 for PPCA. Double-holdout scores are 0.1707, 0.2137, and 0.2297, respectively. These recording-index holdouts do not establish transfer across real narratives.
+
+\clearpage
+\subsection{Prediction and generation}
+
+
+\begin{table}[htbp]\centering\small
+\caption{One-step prediction on held-out participants. Higher log density is better.}\label{tab:forecast}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Log density (nats/sample) & 90\% coverage & Innovation ACF1\\\midrule
+SSM0 & 0.2409 & 94.6\% & 0.040\\
+SSM-S & 0.2431 & 94.6\% & 0.040\\
+SSM-T & 0.2988 & 96.3\% & -0.096\\
+SSM-ST & 0.3010 & 96.4\% & -0.096\\
+\bottomrule\end{tabular}
+\end{table}
+
+
+SSM-ST gains 60.2 millinats/sample over SSM0 [35.6, 78.2]; sustained-only inputs add about 2.3 millinats/sample. In five additional null and five effect datasets (seeds 201--205), the positive bootstrap decision occurs in 0/5 null and 5/5 effect datasets (C3). Five replicates provide only a coarse false-positive check.
+
+Coverage is 96.4\%, outside the 87--93\% criterion (C4 fails). Covariance fitted under SSM0 may retain stimulus variance after input means are added. Heavy tails, outliers, and reduced dynamics may also contribute.
+
+
+\begin{table}[htbp]\centering\small
+\caption{Prior-sample discrepancies on held-out participants. Lower is better.}\label{tab:generation}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Model & Amplitude $W_1$ & Slope $W_1$ & ACF discrepancy\\\midrule
+PPCA & 0.809 & 1.282 & 0.157\\
+MLP VAE & 0.762 & 1.977 & 0.192\\
+CNN VAE & 0.786 & 4.320 & 0.243\\
+SSM-ST inputs & 0.774 & 0.554 & 0.048\\
+\bottomrule\end{tabular}
+\end{table}
+
+
+SSM-ST improves slope and ACF discrepancies over PPCA (C5), but amplitude mismatch remains. The VAE correction has not shown benefit beyond the temporal model.
+
+\section{Limitations and next steps}
+Results are simulation-only. The partner implementations were unavailable; this is an adaptation, not a reproduction. Gap selection favors observed stretches, while natural blink intervals may differ. Input-driven models receive stimulus features that the standalone VAEs and linear baselines do not. Three datasets and four test participants per dataset limit uncertainty estimates.
+
+Next, refit covariance jointly with input means and test a Student-$t$ observation model as a separate change. Evaluate the chosen procedure on untouched empirical recordings with participant holdouts and matched hidden targets. Appraisal claims require independent measurements.
+
+The package contains the executed notebook, code, data, fitted models, histories, participant scores, and LaTeX source. Gaussian likelihood/conditioning, target masking, forecast ordering, and neural-gradient checks passed; maximum checked likelihood error was $1.3\times10^{-12}$.
+
+\begin{thebibliography}{9}\small
+\bibitem{curry} M. Curry. \emph{Generative Modeling of Pupil Dynamics: Milestone 2 Computational Report}. STAT GU4243, 2026.
+\bibitem{wang} K. J. Wang. \emph{Variational Modeling of Pupil Dynamics}. STAT GU4243 Milestone 2, 2026.
+\bibitem{biswas} R. Biswas. \emph{A Structured State-Space Model for Continuous Pupil Dynamics During Narrative Listening}. STAT GU4243 Milestone 2, 2026.
+\bibitem{vae} D. P. Kingma and M. Welling. Auto-Encoding Variational Bayes. \emph{ICLR}, 2014.
+\bibitem{ppca} M. E. Tipping and C. M. Bishop. Probabilistic Principal Component Analysis. \emph{JRSS B}, 61(3):611--622, 1999.
+\bibitem{rts} H. E. Rauch, F. Tung, and C. T. Striebel. Maximum likelihood estimates of linear dynamic systems. \emph{AIAA Journal}, 3(8):1445--1450, 1965.
+\end{thebibliography}
+\end{document}

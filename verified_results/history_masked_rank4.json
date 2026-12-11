@@ -1,0 +1,90 @@
+[
+  {
+    "iteration": 1,
+    "observed_sse": 968.8920125683879
+  },
+  {
+    "iteration": 2,
+    "observed_sse": 963.8566485972863
+  },
+  {
+    "iteration": 3,
+    "observed_sse": 962.9617083849901
+  },
+  {
+    "iteration": 4,
+    "observed_sse": 962.7341896595094
+  },
+  {
+    "iteration": 5,
+    "observed_sse": 962.6542966136379
+  },
+  {
+    "iteration": 6,
+    "observed_sse": 962.6183537895427
+  },
+  {
+    "iteration": 7,
+    "observed_sse": 962.5992800208859
+  },
+  {
+    "iteration": 8,
+    "observed_sse": 962.588026183965
+  },
+  {
+    "iteration": 9,
+    "observed_sse": 962.5809162880028
+  },
+  {
+    "iteration": 10,
+    "observed_sse": 962.5762224662611
+  },
+  {
+    "iteration": 11,
+    "observed_sse": 962.573036047348
+  },
+  {
+    "iteration": 12,
+    "observed_sse": 962.5708349140585
+  },
+  {
+    "iteration": 13,
+    "observed_sse": 962.5692979294296
+  },
+  {
+    "iteration": 14,
+    "observed_sse": 962.5682175546002
+  },
+  {
+    "iteration": 15,
+    "observed_sse": 962.5674550279606
+  },
+  {
+    "iteration": 16,
+    "observed_sse": 962.5669154751386
+  },
+  {
+    "iteration": 17,
+    "observed_sse": 962.5665330941343
+  },
+  {
+    "iteration": 18,
+    "observed_sse": 962.5662618336526
+  },
+  {
+    "iteration": 19,
+    "observed_sse": 962.5660692825023
+  },
+  {
+    "iteration": 20,
+    "observed_sse": 962.5659325487189
+  },
+  {
+    "iteration": 21,
+    "observed_sse": 962.5658354277706
+  },
+  {
+    "iteration": 22,
+    "observed_sse": 962.5657664328224
+  }
+]

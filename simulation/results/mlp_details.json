@@ -1,0 +1,44 @@
+[
+  {
+    "replicate": 17,
+    "seed": 17,
+    "best_epoch": 84,
+    "epochs_run": 109,
+    "parameters": 15977
+  },
+  {
+    "replicate": 17,
+    "seed": 29,
+    "best_epoch": 47,
+    "epochs_run": 72,
+    "parameters": 15977
+  },
+  {
+    "replicate": 53,
+    "seed": 17,
+    "best_epoch": 46,
+    "epochs_run": 71,
+    "parameters": 15977
+  },
+  {
+    "replicate": 53,
+    "seed": 29,
+    "best_epoch": 80,
+    "epochs_run": 105,
+    "parameters": 15977
+  },
+  {
+    "replicate": 91,
+    "seed": 17,
+    "best_epoch": 61,
+    "epochs_run": 86,
+    "parameters": 15977
+  },
+  {
+    "replicate": 91,
+    "seed": 29,
+    "best_epoch": 49,
+    "epochs_run": 74,
+    "parameters": 15977
+  }
+]

@@ -1,0 +1,95 @@
+\section{Simulation results by gap length}\label{app:gaps}
+Table~\ref{tab:full-gaps} preserves all nine reported procedures. The corresponding main-text plot shows a subset for legibility. These scores are in training-standardized simulation units and must not be compared numerically with the raw-unit empirical scores.
+\begin{table}[h]
+\centering\small
+\caption{Primary unseen-participant artificial-gap RMSE, checked against saved participant-level simulation results. Models were not retrained for this report.}\label{tab:full-gaps}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & 0.5 s & 1 s & 2 s & 4 s & Mean\\
+\midrule
+Interpolation & .1622 & .1914 & .2364 & .2967 & .2217\\
+Masked rank four & .2212 & .2384 & .2556 & .2861 & .2503\\
+PPCA & .2194 & .2358 & .2497 & .2676 & .2431\\
+MLP VAE & .2369 & .2471 & .2567 & .2769 & .2544\\
+CNN VAE & .2822 & .2847 & .2764 & .2994 & .2857\\
+SSM0 & .1608 & .1912 & .2202 & .2450 & .2043\\
+SSM-ST & .1472 & .1611 & .1727 & .1922 & .1683\\
+Hybrid, $\lambda=1$ & .1482 & .1621 & .1735 & .1929 & .1692\\
+Hybrid, validated $\lambda$ & .1472 & .1611 & .1727 & .1922 & .1683\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decision criteria and generative diagnostics}\label{app:criteria}
+The criteria below were stated in the common simulation report. They form an explicit project evaluation framework, not a formal preregistration. Improvement intervals are descriptive hierarchical bootstrap intervals and do not correct for multiple comparisons.
+
+\begin{table}[h]
+\centering\small
+\caption{Evaluation outcomes, including unmet criteria.}\label{tab:criteria}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}YY@{}}
+\toprule
+Criterion & Operational requirement & Outcome\\
+\midrule
+Useful recovery & Positive improvement over interpolation and PPCA; intervals exclude zero & Met in the simulator; does not isolate nonlinear benefit\\
+Nonlinear value & Positive improvement over SSM-ST; interval excludes zero; direction consistent & Not established; interval crosses zero and four of six fits select zero correction\\
+Useful inputs & Positive predictive-density gain over SSM0; interval excludes zero & Met in the simulator; five null/effect runs are only coarse checks\\
+Calibration & Nominal 90\% one-step coverage in 87--93\% & Not met: SSM-ST covers 96.4\%\\
+Temporal generation & Slope and ACF discrepancy no worse than PPCA & Met for SSM-ST; amplitude mismatch and unequal input conditioning remain\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Simulation generation discrepancies. Slope is $10(x_{t+1}-x_t)$ and ACF discrepancy averages absolute errors at 0.1, 1, and 3 seconds. $W_1$ is Wasserstein-1 distance. Columns have different units.}\label{tab:gen}
+\begin{tabular}{lrrr}
+\toprule
+Model & Amplitude $W_1$ & Slope $W_1$ & ACF discrepancy\\
+\midrule
+PPCA & .809 & 1.282 & .157\\
+MLP VAE & .762 & 1.977 & .192\\
+CNN VAE & .786 & 4.320 & .243\\
+SSM-ST & .774 & .554 & .048\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Response to milestone feedback}\label{app:feedback}
+The final framing retains a single methodological question and connects each analysis to an explicit task. The course feedback is addressed as follows; an uncompleted evaluation is identified directly.
+
+\begin{table}[h]
+\centering\small
+\caption{How the final report addresses the supplied feedback.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}Y@{}}
+\toprule
+Feedback & Revision and its limit\\
+\midrule
+Narrow the central question & Introduction centers on nonlinear representation and temporal structure; the report tests measurement-model performance with no unsupported behavioral target.\\
+Explain the autoregressive analysis & Temporal states address persistence, concealed-gap recovery, and sequential prediction; the no-input ablation separates this role from known stimulus features.\\
+Make prior work explicit & Related work distinguishes temporal PCA, earlier PCA--VAE comparisons, dynamic visual-input models, tonic/phasic models, and established filtering/smoothing. Novelty is an evaluation contribution.\\
+Use transparent linear baselines & Masked rank-four reconstruction and PPCA share empirical windows, masks, scaling, and latent dimension with the compact VAE; remaining capacity/objective differences are stated.\\
+Align evaluation with the claim & Reconstruction, gap recovery, forecasting, and generation have different conditioning sets and targets (Table~\ref{tab:tasks}). Small participant counts are not replaced by window counts.\\
+Test whole-story generalization & Not completed on independent real stories. The empirical split is by segments of one film; synthetic recording-index holdouts are explicitly narrower. The Discussion states the required next evaluation.\\
+Integrate team approaches & Section~\ref{sec:team} identifies all three members' methodological contributions and distinguishes common adaptations from original partner executions.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Computational provenance and reproducibility}\label{app:repro}
+The empirical run identifier is \texttt{pytorch\_20261111T003423Z\_83c637}. The retained NumPy linear fits, immutable split/scaling arrays, saved VAE weights, participant-level errors, learning histories, and prior-sample arrays permit checking reported aggregates without fitting new parameters. Restored VAE checkpoints are epoch 119 under one-based numbering; all three runs reached the 120-epoch cap. The NumPy--PyTorch parity check uses controlled random draws and is an implementation check, not an independent statistical replication. Checksum verification establishes file identity, not scientific validity.
+
+The Milestone~3 simulation implementation is included with its three datasets, fitted state-space and linear models, neural checkpoints, training histories, participant-level scores, executed notebook, and environment record. All 89 files listed in the supplied archive's original checksum manifest matched before packaging. An independent verifier reproduces aggregate gap scores, predictive-density summaries, and paired bootstrap intervals from the archived records. The report's figures use the saved empirical summaries and the verified simulation table. These are checks of saved executions, not fresh training estimates.
+
+Live mathematical checks of the original NumPy/SciPy simulation functions verified Gaussian filtering and smoothing against dense conditioning, hidden-target and future-observation invariance, artificial-gap rules, and exact regeneration of the seed-17 synthetic arrays. Numba decorators were disabled for these checks. PyTorch and Numba were absent from the packaging environment, so full neural gradient checks, framework parity, and end-to-end training were not rerun. Original full-check outputs are retained separately. The root checksum manifest records the distributed files after documented portability edits; the original simulation manifest records the supplied archive.
+
+\paragraph{Reproduction order.}
+Verify immutable data and split manifests; reproduce preprocessing and retention counts; check training-only scaling; fit each baseline using the stated partition and seeds; infer latent values only from permitted observations; aggregate errors first within participant; generate complete prior observations with noise; then evaluate the common simulation using shared gap masks. Report the predictive distribution before updating a filter with its target. Retain $\lambda=0$ in residual selection and evaluate intervals independently of point error.
+
+\paragraph{Scope and responsible interpretation.}
+The analysis uses public eye-tracking data and synthetic signals. It establishes neither clinical utility nor a psychological interpretation of latent dimensions. Recorded units are not assumed to be millimeters; causal empirical stimulus effects and new-story transfer are untested.
+
+\section{Additional empirical optimization details}\label{app:optimization}
+VAE training used Adam at learning rate $10^{-3}$, batch size 32, gradient-norm clipping at 10, and seeds 17, 29, and 43. Latent log variances were bounded to $[-8,6]$ and observation log variance to $[-10,5]$. The maximum was 120 epochs, with validation patience 15 and restoration of the lowest validation participant-macro RMSE checkpoint. Global fitted parameters were frozen before testing. Reconstruction evaluates the decoder at the posterior latent mean, $f_\theta(\mathbb{E}_q[z])$, which generally differs from $\mathbb{E}_q[f_\theta(z)]$.
+

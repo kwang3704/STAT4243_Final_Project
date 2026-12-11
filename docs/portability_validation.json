@@ -1,0 +1,45 @@
+{
+  "gradient": {
+    "passed": true,
+    "seed": 681,
+    "fixed_epsilon": true,
+    "checked_entries": 41,
+    "parameter_groups": 11,
+    "maximum_absolute_error": 2.804508514309134e-09,
+    "maximum_relative_error": 1.3364803108325504e-07,
+    "directional_analytic": -0.3057518359713643,
+    "directional_finite_difference": -0.30575183700420894,
+    "missing_value_invariance_passed": true
+  },
+  "ppca_density": {
+    "passed": true,
+    "seed": 792,
+    "fully_observed_and_missing_patterns": true,
+    "direct_covariance_max_absolute_error": 3.552713678800501e-15,
+    "zero_loading_max_absolute_error": 4.440892098500626e-16
+  },
+  "restoration": {
+    "masked_rank4": {
+      "rmse": 105.48097828568639,
+      "max_array_error": 1.8189894035458565e-12
+    },
+    "ppca": {
+      "rmse": 105.10260424428861,
+      "max_array_error": 2.2737367544323206e-12
+    },
+    "vae_mlp_seed17": {
+      "rmse": 142.60067483958764,
+      "max_array_error": 9.094947017729282e-13
+    },
+    "vae_mlp_seed29": {
+      "rmse": 141.61068404237966,
+      "max_array_error": 1.3642420526593924e-12
+    },
+    "vae_mlp_seed43": {
+      "rmse": 154.0545274297864,
+      "max_array_error": 1.3642420526593924e-12
+    }
+  },
+  "python_syntax": "passed",
+  "torch_parity": "not rerun; torch absent in current environment"
+}

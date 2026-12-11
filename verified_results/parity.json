@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "framework": "PyTorch",
+  "torch_version": "2.14.1+cpu",
+  "device": "cpu",
+  "dtype": "float64",
+  "reference_sha256": "9a702eb75808f840b2f52b7493b5f9eefbebb655465b0e464c9ae9e19ac76cab",
+  "seed": 17,
+  "batch_seed": 681,
+  "fixed_noise": true,
+  "parameter_count": 15977,
+  "initialization_max_absolute_error": 0.0,
+  "negative_elbo_absolute_error": 0.0,
+  "loss_component_absolute_errors": {
+    "negative_elbo_per_window": 0.0,
+    "nll_per_window": 2.842170943040401e-14,
+    "nll_per_observed_coordinate": 2.220446049250313e-16,
+    "kl_per_window": 0.0
+  },
+  "deterministic_reconstruction_max_absolute_error": 3.3306690738754696e-16,
+  "posterior_mean_max_absolute_error": 6.661338147750939e-16,
+  "posterior_logvar_max_absolute_error": 2.220446049250313e-16,
+  "gradient_errors": {
+    "encoder_weight": {
+      "entries": 10240,
+      "maximum_absolute_error": 6.661338147750939e-16,
+      "relative_l2_error": 3.184176833377881e-16
+    },
+    "encoder_bias": {
+      "entries": 32,
+      "maximum_absolute_error": 3.3306690738754696e-16,
+      "relative_l2_error": 4.0950429700790123e-16
+    },
+    "latent_mean_weight": {
+      "entries": 128,
+      "maximum_absolute_error": 6.661338147750939e-16,
+      "relative_l2_error": 2.3073244130705e-16
+    },
+    "latent_mean_bias": {
+      "entries": 4,
+      "maximum_absolute_error": 4.440892098500626e-16,
+      "relative_l2_error": 3.158673316216946e-16
+    },
+    "latent_logvar_weight": {
+      "entries": 128,
+      "maximum_absolute_error": 1.457167719820518e-16,
+      "relative_l2_error": 2.620605825263021e-16
+    },
+    "latent_logvar_bias": {
+      "entries": 4,
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "relative_l2_error": 2.9282314623253893e-16
+    },
+    "decoder_weight": {
+      "entries": 128,
+      "maximum_absolute_error": 6.661338147750939e-16,
+      "relative_l2_error": 3.2155153331721477e-16
+    },
+    "decoder_bias": {
+      "entries": 32,
+      "maximum_absolute_error": 2.498001805406602e-16,
+      "relative_l2_error": 2.1913274718329926e-16
+    },
+    "output_weight": {
+      "entries": 5120,
+      "maximum_absolute_error": 3.885780586188048e-16,
+      "relative_l2_error": 2.3488416481693755e-16
+    },
+    "output_bias": {
+      "entries": 160,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "relative_l2_error": 1.3388422380619196e-16
+    },
+    "observation_logvar_raw": {
+      "entries": 1,
+      "maximum_absolute_error": 2.220446049250313e-15,
+      "relative_l2_error": 6.047809730123207e-16
+    }
+  },
+  "all_gradient_entries_checked": 15977,
+  "masked_value_invariance_absolute_error": 0.0,
+  "first_adam_update_max_absolute_error": 5.389577673042822e-13,
+  "model_class": "__main__.TorchMLPVAE",
+  "clipping_note": "Both use threshold10; PyTorch adds a numerical norm guard, so bitwise agreement is not assumed."
+}

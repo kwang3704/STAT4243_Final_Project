@@ -1,0 +1,396 @@
+{
+  "observed_test_summary_distribution": {
+    "mean": {
+      "valid_windows": 272,
+      "mean": 1514.8412432137052,
+      "standard_deviation": 614.869002935163,
+      "quantiles_05_50_95": [
+        752.4171518844256,
+        1379.9108754680005,
+        2583.5641727793745
+      ]
+    },
+    "standard_deviation": {
+      "valid_windows": 272,
+      "mean": 143.4476277085722,
+      "standard_deviation": 70.96318884371574,
+      "quantiles_05_50_95": [
+        60.79054995629491,
+        126.32184317684661,
+        284.85281206052736
+      ]
+    },
+    "lag1_correlation": {
+      "valid_windows": 272,
+      "mean": 0.9803916732491791,
+      "standard_deviation": 0.012323246219264875,
+      "quantiles_05_50_95": [
+        0.9605881706840977,
+        0.9822861417876874,
+        0.9946594891908062
+      ]
+    },
+    "linear_slope_per_second": {
+      "valid_windows": 272,
+      "mean": 3.5460800242079706,
+      "standard_deviation": 19.36307888112213,
+      "quantiles_05_50_95": [
+        -25.524465521779437,
+        4.529479074858629,
+        35.48380185958002
+      ]
+    }
+  },
+  "ppca": {
+    "framework": "NumPy",
+    "matching_mask_rule": "Independent prior draw per test-window mask; test values never condition the draw.",
+    "prior_mean_function": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1469.0708365237947,
+        "standard_deviation": 483.6690059740559,
+        "quantiles_05_50_95": [
+          705.303457625116,
+          1477.5153024636793,
+          2292.945390699708
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 97.37487814070175,
+        "standard_deviation": 40.91417849391042,
+        "quantiles_05_50_95": [
+          34.34755991145843,
+          97.11901501644708,
+          163.42005392074068
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.9958734881355064,
+        "standard_deviation": 0.0024316599569781092,
+        "quantiles_05_50_95": [
+          0.991764202368533,
+          0.9965757852240005,
+          0.9983641109043688
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -1.7194923240148388,
+        "standard_deviation": 16.005790153210455,
+        "quantiles_05_50_95": [
+          -26.549410624671204,
+          -2.8698159367727563,
+          24.125098216285423
+        ]
+      }
+    },
+    "prior_noisy_observations": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1468.898535163624,
+        "standard_deviation": 483.98818696859934,
+        "quantiles_05_50_95": [
+          702.721194761497,
+          1476.4801615923661,
+          2304.143017195715
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 139.2660493925578,
+        "standard_deviation": 29.859364492261243,
+        "quantiles_05_50_95": [
+          100.00956134094915,
+          134.08709640411058,
+          188.52810019237617
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.459833829695053,
+        "standard_deviation": 0.20917416212849638,
+        "quantiles_05_50_95": [
+          0.0917561511910917,
+          0.4854199849573115,
+          0.7533219751112291
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -1.7052632285884206,
+        "standard_deviation": 16.045670924714678,
+        "quantiles_05_50_95": [
+          -26.82300104469069,
+          -2.773826528701484,
+          22.83283293090602
+        ]
+      }
+    }
+  },
+  "vae_mlp_seed17": {
+    "framework": "PyTorch",
+    "matching_mask_rule": "Independent prior draw per test-window mask; test values never condition the draw.",
+    "prior_mean_function": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1521.1751823628724,
+        "standard_deviation": 372.15411858225326,
+        "quantiles_05_50_95": [
+          907.6124889890334,
+          1533.4675130700832,
+          2092.2564871663667
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 89.62620252832363,
+        "standard_deviation": 48.15809605000511,
+        "quantiles_05_50_95": [
+          25.85225272469871,
+          82.36525481387093,
+          186.890433991402
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.8939142252470305,
+        "standard_deviation": 0.11016352212376751,
+        "quantiles_05_50_95": [
+          0.676065273706705,
+          0.936048288277227,
+          0.9896405602398273
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -1.4749696363447036,
+        "standard_deviation": 19.903281440001173,
+        "quantiles_05_50_95": [
+          -33.718648008030975,
+          -1.1579380284887675,
+          32.68671639660483
+        ]
+      }
+    },
+    "prior_noisy_observations": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1520.6530239345705,
+        "standard_deviation": 374.9921172748975,
+        "quantiles_05_50_95": [
+          899.510138793412,
+          1519.1715274036856,
+          2088.040765168154
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 369.05383819782696,
+        "standard_deviation": 23.8413742138293,
+        "quantiles_05_50_95": [
+          334.2036088302894,
+          367.65176602928744,
+          410.4165862436919
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.0647872378006324,
+        "standard_deviation": 0.11169586340351895,
+        "quantiles_05_50_95": [
+          -0.0991565553847228,
+          0.05650781929613942,
+          0.2672530808247842
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -0.9336521287648019,
+        "standard_deviation": 20.844834392619,
+        "quantiles_05_50_95": [
+          -35.18173652228367,
+          -1.341155392595663,
+          30.23255992201947
+        ]
+      }
+    }
+  },
+  "vae_mlp_seed29": {
+    "framework": "PyTorch",
+    "matching_mask_rule": "Independent prior draw per test-window mask; test values never condition the draw.",
+    "prior_mean_function": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1588.0600250943928,
+        "standard_deviation": 377.7506051036366,
+        "quantiles_05_50_95": [
+          941.7308847087439,
+          1609.7024139828104,
+          2139.2785181052473
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 91.84633715070537,
+        "standard_deviation": 54.47878422399093,
+        "quantiles_05_50_95": [
+          22.876697214620016,
+          79.90684392897913,
+          197.71010279260486
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.9653977748546054,
+        "standard_deviation": 0.03837465814472826,
+        "quantiles_05_50_95": [
+          0.912697542228252,
+          0.9771839449868048,
+          0.9916886232661074
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -1.057903000292708,
+        "standard_deviation": 19.60309375623553,
+        "quantiles_05_50_95": [
+          -31.79392865690819,
+          -0.09100269286081136,
+          31.024769825766658
+        ]
+      }
+    },
+    "prior_noisy_observations": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1586.0903405343367,
+        "standard_deviation": 380.9601847665016,
+        "quantiles_05_50_95": [
+          937.9969487595383,
+          1621.3972732857167,
+          2151.9299210912895
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 370.7289039987289,
+        "standard_deviation": 27.91279826323539,
+        "quantiles_05_50_95": [
+          327.8914773142496,
+          367.1693136027957,
+          421.8967531849596
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.06993942794781657,
+        "standard_deviation": 0.11616374975860733,
+        "quantiles_05_50_95": [
+          -0.10141406026414689,
+          0.06669999645762098,
+          0.2678441981520323
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -0.9435814736827285,
+        "standard_deviation": 21.3288288762,
+        "quantiles_05_50_95": [
+          -36.390925900773254,
+          0.6872861160324646,
+          32.93660160615844
+        ]
+      }
+    }
+  },
+  "vae_mlp_seed43": {
+    "framework": "PyTorch",
+    "matching_mask_rule": "Independent prior draw per test-window mask; test values never condition the draw.",
+    "prior_mean_function": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1519.7444143470548,
+        "standard_deviation": 377.20895641815406,
+        "quantiles_05_50_95": [
+          830.5641837238587,
+          1545.585944284659,
+          2128.959326247746
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 85.74807037206162,
+        "standard_deviation": 56.08311504244075,
+        "quantiles_05_50_95": [
+          17.40235773082213,
+          74.93178950527575,
+          188.96861949831793
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.9366951684383257,
+        "standard_deviation": 0.08056725037263666,
+        "quantiles_05_50_95": [
+          0.789825613162791,
+          0.9656538895005303,
+          0.9773580309805308
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -2.1222276170790155,
+        "standard_deviation": 15.34737841567437,
+        "quantiles_05_50_95": [
+          -27.43785005706399,
+          -2.754148504877942,
+          22.745693611990568
+        ]
+      }
+    },
+    "prior_noisy_observations": {
+      "mean": {
+        "valid_windows": 272,
+        "mean": 1520.4872634467413,
+        "standard_deviation": 379.4926551276401,
+        "quantiles_05_50_95": [
+          840.9410296889787,
+          1546.9321203590687,
+          2142.6020546408527
+        ]
+      },
+      "standard_deviation": {
+        "valid_windows": 272,
+        "mean": 371.5694010319719,
+        "standard_deviation": 27.79438024972765,
+        "quantiles_05_50_95": [
+          332.8395488492407,
+          367.39493748830876,
+          422.9413896554886
+        ]
+      },
+      "lag1_correlation": {
+        "valid_windows": 272,
+        "mean": 0.058654160940483514,
+        "standard_deviation": 0.11044226715027805,
+        "quantiles_05_50_95": [
+          -0.10867794957310113,
+          0.05483841360070969,
+          0.2512629699988421
+        ]
+      },
+      "linear_slope_per_second": {
+        "valid_windows": 272,
+        "mean": -1.8193294803686555,
+        "standard_deviation": 16.635374618133223,
+        "quantiles_05_50_95": [
+          -29.331044741214495,
+          -2.8377097284540875,
+          28.366304043789505
+        ]
+      }
+    }
+  }
+}

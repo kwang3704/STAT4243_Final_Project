@@ -1,0 +1,767 @@
+{
+  "masked_rank4": {
+    "seed": "deterministic",
+    "framework": "NumPy",
+    "splits": {
+      "train": {
+        "windows": 229,
+        "participants": 10,
+        "observed_positions": 32390,
+        "participant_ids": [
+          24,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.8840065502183406,
+        "participant_macro_rmse_standardized": 0.15960109436904385,
+        "participant_macro_rmse_raw_pupil_units": 88.62728209037252,
+        "participant_macro_mae_raw_pupil_units": 68.36551059572862,
+        "pooled_rmse_raw_pupil_units": 95.72850976136598,
+        "window_mean_rmse_raw_pupil_units": 88.93840088524948
+      },
+      "validation": {
+        "windows": 274,
+        "participants": 13,
+        "observed_positions": 39578,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9027828467153285,
+        "participant_macro_rmse_standardized": 0.21622685341580258,
+        "participant_macro_rmse_raw_pupil_units": 120.07184793410114,
+        "participant_macro_mae_raw_pupil_units": 95.35666077267254,
+        "pooled_rmse_raw_pupil_units": 104.26401398135043,
+        "window_mean_rmse_raw_pupil_units": 94.19075487594922
+      },
+      "test": {
+        "windows": 272,
+        "participants": 12,
+        "observed_positions": 39883,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9164292279411764,
+        "participant_macro_rmse_standardized": 0.18995143676352966,
+        "participant_macro_rmse_raw_pupil_units": 105.48097828568639,
+        "participant_macro_mae_raw_pupil_units": 80.21382283969204,
+        "pooled_rmse_raw_pupil_units": 107.41879716730529,
+        "window_mean_rmse_raw_pupil_units": 96.32179020337644
+      }
+    },
+    "raw_parameter_count": 800,
+    "iterations": 22,
+    "reached_iteration_cap": false
+  },
+  "ppca": {
+    "seed": "deterministic",
+    "framework": "NumPy",
+    "splits": {
+      "train": {
+        "windows": 229,
+        "participants": 10,
+        "observed_positions": 32390,
+        "participant_ids": [
+          24,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.8840065502183406,
+        "participant_macro_rmse_standardized": 0.15910204727329474,
+        "participant_macro_rmse_raw_pupil_units": 88.35015875418117,
+        "participant_macro_mae_raw_pupil_units": 68.0557283172322,
+        "pooled_rmse_raw_pupil_units": 95.43613895262936,
+        "window_mean_rmse_raw_pupil_units": 88.55207949385873,
+        "observed_marginal_nll_per_window_standardized": -36.36821474805839,
+        "observed_marginal_nll_per_observed_coordinate_standardized": -0.2571263098890204,
+        "observed_marginal_nll_per_observed_coordinate_raw": 6.062391161634678
+      },
+      "validation": {
+        "windows": 274,
+        "participants": 13,
+        "observed_positions": 39578,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9027828467153285,
+        "participant_macro_rmse_standardized": 0.21534781850388607,
+        "participant_macro_rmse_raw_pupil_units": 119.58371547226746,
+        "participant_macro_mae_raw_pupil_units": 94.91535615452102,
+        "pooled_rmse_raw_pupil_units": 103.72120990330585,
+        "window_mean_rmse_raw_pupil_units": 93.4805508683329,
+        "observed_marginal_nll_per_window_standardized": -24.673937075300426,
+        "observed_marginal_nll_per_observed_coordinate_standardized": -0.17081860525120815,
+        "observed_marginal_nll_per_observed_coordinate_raw": 6.148698866272491
+      },
+      "test": {
+        "windows": 272,
+        "participants": 12,
+        "observed_positions": 39883,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9164292279411764,
+        "participant_macro_rmse_standardized": 0.18927005615855577,
+        "participant_macro_rmse_raw_pupil_units": 105.1026042442886,
+        "participant_macro_mae_raw_pupil_units": 79.87201915971929,
+        "pooled_rmse_raw_pupil_units": 107.15574713384564,
+        "window_mean_rmse_raw_pupil_units": 95.89668865682896,
+        "observed_marginal_nll_per_window_standardized": -18.872437311220068,
+        "observed_marginal_nll_per_observed_coordinate_standardized": -0.1287090476807627,
+        "observed_marginal_nll_per_observed_coordinate_raw": 6.1908084238429355
+      }
+    },
+    "raw_parameter_count": 801,
+    "em_iterations": 150,
+    "reached_iteration_cap": true,
+    "final_relative_negative_log_likelihood_change": 3.767065799254361e-07,
+    "observation_variance_standardized": 0.03038127441003884,
+    "observation_variance_raw_pupil_units_squared": 9368.47969188105
+  },
+  "vae_mlp_seed17": {
+    "seed": 17,
+    "framework": "PyTorch",
+    "splits": {
+      "train": {
+        "windows": 229,
+        "participants": 10,
+        "observed_positions": 32390,
+        "participant_ids": [
+          24,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.8840065502183406,
+        "participant_macro_rmse_standardized": 0.2054307311759725,
+        "participant_macro_rmse_raw_pupil_units": 114.07670751846533,
+        "participant_macro_mae_raw_pupil_units": 88.24499647123713,
+        "pooled_rmse_raw_pupil_units": 125.06654444830282,
+        "window_mean_rmse_raw_pupil_units": 116.6947545094192,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.06449277257103263,
+            2.4325518024980433,
+            1.3358721652351846,
+            1.598685494131625
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.10512320190851791,
+            1.7514416268484538,
+            0.6873692835128576,
+            0.8561297847374779
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8205859869662971,
+            0.02189555963524789,
+            0.059972761794077026,
+            0.04366085545736429
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.925709188874815,
+            1.7733371864837018,
+            0.7473420453069347,
+            0.8997906401948422
+          ],
+          "observation_variance_standardized": 0.41743343436302105,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 83.70684018969395,
+          "mc_nll_per_observed_coordinate": 0.5534124572940443,
+          "kl_per_window": 5.4316022344358865,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.872929928817743,
+          "mc_negative_elbo_per_window_raw": 977.5460144370853
+        }
+      },
+      "validation": {
+        "windows": 274,
+        "participants": 13,
+        "observed_positions": 39578,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9027828467153285,
+        "participant_macro_rmse_standardized": 0.28538525843627977,
+        "participant_macro_rmse_raw_pupil_units": 158.47585446614474,
+        "participant_macro_mae_raw_pupil_units": 125.3312604490815,
+        "pooled_rmse_raw_pupil_units": 138.33821595320987,
+        "window_mean_rmse_raw_pupil_units": 127.87828087321397,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.07326063219430297,
+            2.622781265097643,
+            1.3459207180218593,
+            1.6308433829781066
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.12025214179738727,
+            2.1640565734602717,
+            0.7567290722431286,
+            0.9605569585931945
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8127372408104084,
+            0.027143619549117967,
+            0.06659804161432625,
+            0.050202533103019815
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.9329893826077957,
+            2.1912001930093896,
+            0.8233271138574548,
+            1.0107594916962144
+          ],
+          "observation_variance_standardized": 0.41743343436302105,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 87.69061462010319,
+          "mc_nll_per_observed_coordinate": 0.5678124099847464,
+          "kl_per_window": 5.672805998291912,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.887329881508445,
+          "mc_negative_elbo_per_window_raw": 1000.5149302696102
+        }
+      },
+      "test": {
+        "windows": 272,
+        "participants": 12,
+        "observed_positions": 39883,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9164292279411764,
+        "participant_macro_rmse_standardized": 0.2567970406556636,
+        "participant_macro_rmse_raw_pupil_units": 142.60067483958764,
+        "participant_macro_mae_raw_pupil_units": 111.75771954036406,
+        "pooled_rmse_raw_pupil_units": 147.7477976291563,
+        "window_mean_rmse_raw_pupil_units": 135.73699235500033,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.0951919953476189,
+            2.778101816068761,
+            1.3548361748114546,
+            1.7674243882388396
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.1567718286869776,
+            2.635762326705933,
+            0.8379355762258139,
+            1.3201937286436076
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8019629577252014,
+            0.0299932909146772,
+            0.07148844980275265,
+            0.055712807965034424
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.958734786412179,
+            2.6657556176206105,
+            0.9094240260285666,
+            1.375906536608642
+          ],
+          "observation_variance_standardized": 0.41743343436302105,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 90.68072955108423,
+          "mc_nll_per_observed_coordinate": 0.577548520623824,
+          "kl_per_window": 5.995554374466672,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.897065992147523,
+          "mc_negative_elbo_per_window_raw": 1017.3032123333625
+        }
+      }
+    },
+    "parameter_count": 15977,
+    "best_epoch": 119,
+    "trained_epochs": 120,
+    "training_seconds": 4.345849789999193,
+    "reached_epoch_cap": true,
+    "stopped_for_validation_patience": false,
+    "observation_variance_standardized": 0.41743343436302105,
+    "observation_variance_raw_pupil_units_squared": 128721.28403046554
+  },
+  "vae_mlp_seed29": {
+    "seed": 29,
+    "framework": "PyTorch",
+    "splits": {
+      "train": {
+        "windows": 229,
+        "participants": 10,
+        "observed_positions": 32390,
+        "participant_ids": [
+          24,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.8840065502183406,
+        "participant_macro_rmse_standardized": 0.2021614951521681,
+        "participant_macro_rmse_raw_pupil_units": 112.26128448238168,
+        "participant_macro_mae_raw_pupil_units": 87.1133174872504,
+        "pooled_rmse_raw_pupil_units": 122.04551421001277,
+        "window_mean_rmse_raw_pupil_units": 113.38655240327007,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.030416706981971374,
+            0.23677033544710327,
+            1.8719407741460392,
+            2.4987561486057412
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.039342465840091725,
+            0.3029500867276287,
+            0.9961097122828518,
+            1.5137272467510907
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8518749909483048,
+            0.5387755541708945,
+            0.02759714357591478,
+            0.014033789472043015
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.8912174567883965,
+            0.8417256408985232,
+            1.0237068558587665,
+            1.5277610362231338
+          ],
+          "observation_variance_standardized": 0.4146722724530256,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 81.895527570207,
+          "mc_nll_per_observed_coordinate": 0.5462179804121947,
+          "kl_per_window": 4.637883965180856,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.865735451935893,
+          "mc_negative_elbo_per_window_raw": 975.7347018175984
+        }
+      },
+      "validation": {
+        "windows": 274,
+        "participants": 13,
+        "observed_positions": 39578,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9027828467153285,
+        "participant_macro_rmse_standardized": 0.2832491681893753,
+        "participant_macro_rmse_raw_pupil_units": 157.28967292001363,
+        "participant_macro_mae_raw_pupil_units": 125.0604846396276,
+        "pooled_rmse_raw_pupil_units": 135.3767308672428,
+        "window_mean_rmse_raw_pupil_units": 124.06451424743165,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.02747260063527942,
+            0.20231796089695556,
+            1.9905607348537389,
+            2.635508788556983
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.031641170127259546,
+            0.2454889111715261,
+            1.3003965830956337,
+            1.8288773799810207
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8427007232150979,
+            0.5451003129827428,
+            0.03222767793771004,
+            0.017099638029693665
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.8743418933423575,
+            0.7905892241542689,
+            1.3326242610333436,
+            1.8459770180107145
+          ],
+          "observation_variance_standardized": 0.4146722724530256,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 85.66287410821549,
+          "mc_nll_per_observed_coordinate": 0.5594300329065813,
+          "kl_per_window": 4.8558600849429565,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.87894750443028,
+          "mc_negative_elbo_per_window_raw": 998.4871897577226
+        }
+      },
+      "test": {
+        "windows": 272,
+        "participants": 12,
+        "observed_positions": 39883,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9164292279411764,
+        "participant_macro_rmse_standardized": 0.25501425311075665,
+        "participant_macro_rmse_raw_pupil_units": 141.61068404237963,
+        "participant_macro_mae_raw_pupil_units": 111.099256781029,
+        "pooled_rmse_raw_pupil_units": 143.61174423467455,
+        "window_mean_rmse_raw_pupil_units": 130.96082399828134,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.036379388230499965,
+            0.2712309432278602,
+            2.129389162075038,
+            2.6985743708343213
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.040135965009684076,
+            0.31954851538513396,
+            1.6228561647366253,
+            2.0700690964478623
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8281299197745936,
+            0.5408434773452424,
+            0.03418532752577849,
+            0.01826721857239871
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.8682658847842777,
+            0.8603919927303764,
+            1.6570414922624037,
+            2.088336315020261
+          ],
+          "observation_variance_standardized": 0.4146722724530256,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 88.59330723429053,
+          "mc_nll_per_observed_coordinate": 0.5691774309008601,
+          "kl_per_window": 5.135573864367719,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.888694902424559,
+          "mc_negative_elbo_per_window_raw": 1015.2157900165687
+        }
+      }
+    },
+    "parameter_count": 15977,
+    "best_epoch": 119,
+    "trained_epochs": 120,
+    "training_seconds": 4.019901034998838,
+    "reached_epoch_cap": true,
+    "stopped_for_validation_patience": false,
+    "observation_variance_standardized": 0.4146722724530256,
+    "observation_variance_raw_pupil_units_squared": 127869.84215443811
+  },
+  "vae_mlp_seed43": {
+    "seed": 43,
+    "framework": "PyTorch",
+    "splits": {
+      "train": {
+        "windows": 229,
+        "participants": 10,
+        "observed_positions": 32390,
+        "participant_ids": [
+          24,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.8840065502183406,
+        "participant_macro_rmse_standardized": 0.21363361369375017,
+        "participant_macro_rmse_raw_pupil_units": 118.63180900903679,
+        "participant_macro_mae_raw_pupil_units": 92.78614658429888,
+        "pooled_rmse_raw_pupil_units": 128.88998918216964,
+        "window_mean_rmse_raw_pupil_units": 119.71500180255609,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.011870129063876715,
+            0.019373357699653194,
+            2.466962311200644,
+            1.8094656992800235
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.015623538934387778,
+            0.03037546259586311,
+            1.5026649719269498,
+            0.9243014783038156
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8923158882868394,
+            0.8872165409627027,
+            0.0134531373976226,
+            0.027622122789803798
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.9079394272212271,
+            0.9175920035585658,
+            1.5161181093245724,
+            0.9519236010936194
+          ],
+          "observation_variance_standardized": 0.4181535315073369,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 82.95564266038977,
+          "mc_nll_per_observed_coordinate": 0.5560477121444994,
+          "kl_per_window": 4.307671497244197,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.875565183668198,
+          "mc_negative_elbo_per_window_raw": 976.7948169077812
+        }
+      },
+      "validation": {
+        "windows": 274,
+        "participants": 13,
+        "observed_positions": 39578,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9027828467153285,
+        "participant_macro_rmse_standardized": 0.28697748268691653,
+        "participant_macro_rmse_raw_pupil_units": 159.36002451754817,
+        "participant_macro_mae_raw_pupil_units": 126.2000622520148,
+        "pooled_rmse_raw_pupil_units": 140.85360058789232,
+        "window_mean_rmse_raw_pupil_units": 128.670093641927,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.017469164762145592,
+            0.020108251620639846,
+            2.592765455331429,
+            1.8884351754120627
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.023423272899481973,
+            0.0319347494902242,
+            1.769864784608545,
+            1.114720810080306
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8937004726528067,
+            0.8898070622951252,
+            0.01491615754077212,
+            0.02970556721386293
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.9171237455522887,
+            0.9217418117853494,
+            1.784780942149317,
+            1.144426377294169
+          ],
+          "observation_variance_standardized": 0.4181535315073369,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 86.7167200715146,
+          "mc_nll_per_observed_coordinate": 0.569059480385123,
+          "kl_per_window": 4.518778047126277,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.888576951908822,
+          "mc_negative_elbo_per_window_raw": 999.5410357210217
+        }
+      },
+      "test": {
+        "windows": 272,
+        "participants": 12,
+        "observed_positions": 39883,
+        "participant_ids": [
+          22,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "observed_fraction": 0.9164292279411764,
+        "participant_macro_rmse_standardized": 0.2774232785930224,
+        "participant_macro_rmse_raw_pupil_units": 154.05452742978642,
+        "participant_macro_mae_raw_pupil_units": 121.35979042183196,
+        "pooled_rmse_raw_pupil_units": 151.5106249890395,
+        "window_mean_rmse_raw_pupil_units": 137.89128098971585,
+        "vae_diagnostics": {
+          "mean_kl_per_latent_coordinate": [
+            0.021820837569594312,
+            0.020197290867804772,
+            2.643543110880238,
+            2.0222033036575566
+          ],
+          "variance_of_posterior_means_per_coordinate": [
+            0.031957936132845643,
+            0.029896869440168488,
+            1.994895055525763,
+            1.4378518135493596
+          ],
+          "mean_posterior_variance_per_coordinate": [
+            0.8818560877749251,
+            0.876193595804383,
+            0.01628761347031746,
+            0.03220273522601075
+          ],
+          "aggregated_posterior_variance_per_coordinate": [
+            0.9138140239077708,
+            0.9060904652445515,
+            2.0111826689960806,
+            1.4700545487753705
+          ],
+          "observation_variance_standardized": 0.4181535315073369,
+          "mc_samples": 8,
+          "mc_negative_elbo_per_window": 89.98445648693993,
+          "mc_nll_per_observed_coordinate": 0.5815826344246524,
+          "kl_per_window": 4.707764542975193,
+          "collapse_diagnostic_note": "Inspect dimensions; no automatic scientific threshold or physiological interpretation.",
+          "mc_nll_per_observed_coordinate_raw": 6.901100105948351,
+          "mc_negative_elbo_per_window_raw": 1016.6069392692182
+        }
+      }
+    },
+    "parameter_count": 15977,
+    "best_epoch": 119,
+    "trained_epochs": 120,
+    "training_seconds": 3.658012050000252,
+    "reached_epoch_cap": true,
+    "stopped_for_validation_patience": false,
+    "observation_variance_standardized": 0.4181535315073369,
+    "observation_variance_raw_pupil_units_squared": 128943.33579108804
+  },
+  "vae_seed_summary": {
+    "framework": "PyTorch",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "test_macro_rmse_raw_each_seed": [
+      142.60067483958764,
+      141.61068404237963,
+      154.05452742978642
+    ],
+    "mean_test_macro_rmse_raw": 146.08862877058456,
+    "standard_deviation_across_seeds": 6.916406330685363,
+    "note": "Optimization-seed dispersion, not a population confidence interval; no test-best seed selection."
+  },
+  "total_wall_seconds": 13.607053120000273
+}

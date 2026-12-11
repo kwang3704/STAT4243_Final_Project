@@ -1,0 +1,752 @@
+[
+  {
+    "iteration": 1,
+    "observed_negative_log_likelihood": -8151.541676596193,
+    "observation_variance_standardized": 0.032493909281033836
+  },
+  {
+    "iteration": 2,
+    "observed_negative_log_likelihood": -8265.716495663924,
+    "observation_variance_standardized": 0.03052151474866102
+  },
+  {
+    "iteration": 3,
+    "observed_negative_log_likelihood": -8283.023791236974,
+    "observation_variance_standardized": 0.030398820898784255
+  },
+  {
+    "iteration": 4,
+    "observed_negative_log_likelihood": -8288.962278537474,
+    "observation_variance_standardized": 0.03038162499430216
+  },
+  {
+    "iteration": 5,
+    "observed_negative_log_likelihood": -8292.408515739116,
+    "observation_variance_standardized": 0.030377606945255597
+  },
+  {
+    "iteration": 6,
+    "observed_negative_log_likelihood": -8295.100722071573,
+    "observation_variance_standardized": 0.030376438494793528
+  },
+  {
+    "iteration": 7,
+    "observed_negative_log_likelihood": -8297.463054749285,
+    "observation_variance_standardized": 0.03037609218352119
+  },
+  {
+    "iteration": 8,
+    "observed_negative_log_likelihood": -8299.621801614798,
+    "observation_variance_standardized": 0.030376032278251662
+  },
+  {
+    "iteration": 9,
+    "observed_negative_log_likelihood": -8301.622672542537,
+    "observation_variance_standardized": 0.03037608658969579
+  },
+  {
+    "iteration": 10,
+    "observed_negative_log_likelihood": -8303.486177792476,
+    "observation_variance_standardized": 0.030376191147874706
+  },
+  {
+    "iteration": 11,
+    "observed_negative_log_likelihood": -8305.22405132545,
+    "observation_variance_standardized": 0.030376319397177234
+  },
+  {
+    "iteration": 12,
+    "observed_negative_log_likelihood": -8306.844708156641,
+    "observation_variance_standardized": 0.03037645923275858
+  },
+  {
+    "iteration": 13,
+    "observed_negative_log_likelihood": -8308.355197939829,
+    "observation_variance_standardized": 0.030376604631937983
+  },
+  {
+    "iteration": 14,
+    "observed_negative_log_likelihood": -8309.761934673867,
+    "observation_variance_standardized": 0.03037675233191884
+  },
+  {
+    "iteration": 15,
+    "observed_negative_log_likelihood": -8311.070973601241,
+    "observation_variance_standardized": 0.030376900417526796
+  },
+  {
+    "iteration": 16,
+    "observed_negative_log_likelihood": -8312.288114519719,
+    "observation_variance_standardized": 0.030377047682162667
+  },
+  {
+    "iteration": 17,
+    "observed_negative_log_likelihood": -8313.418937242992,
+    "observation_variance_standardized": 0.030377193319961693
+  },
+  {
+    "iteration": 18,
+    "observed_negative_log_likelihood": -8314.468810509916,
+    "observation_variance_standardized": 0.030377336767705227
+  },
+  {
+    "iteration": 19,
+    "observed_negative_log_likelihood": -8315.4428909415,
+    "observation_variance_standardized": 0.030377477618353084
+  },
+  {
+    "iteration": 20,
+    "observed_negative_log_likelihood": -8316.346118859157,
+    "observation_variance_standardized": 0.03037761557096344
+  },
+  {
+    "iteration": 21,
+    "observed_negative_log_likelihood": -8317.183213853274,
+    "observation_variance_standardized": 0.03037775040012739
+  },
+  {
+    "iteration": 22,
+    "observed_negative_log_likelihood": -8317.95867133815,
+    "observation_variance_standardized": 0.030377881936511236
+  },
+  {
+    "iteration": 23,
+    "observed_negative_log_likelihood": -8318.676760598351,
+    "observation_variance_standardized": 0.030378010053991114
+  },
+  {
+    "iteration": 24,
+    "observed_negative_log_likelihood": -8319.34152449533,
+    "observation_variance_standardized": 0.03037813466081369
+  },
+  {
+    "iteration": 25,
+    "observed_negative_log_likelihood": -8319.956780839766,
+    "observation_variance_standardized": 0.030378255693343993
+  },
+  {
+    "iteration": 26,
+    "observed_negative_log_likelihood": -8320.526125325661,
+    "observation_variance_standardized": 0.030378373111488437
+  },
+  {
+    "iteration": 27,
+    "observed_negative_log_likelihood": -8321.052935886197,
+    "observation_variance_standardized": 0.03037848689517861
+  },
+  {
+    "iteration": 28,
+    "observed_negative_log_likelihood": -8321.540378290356,
+    "observation_variance_standardized": 0.03037859704165138
+  },
+  {
+    "iteration": 29,
+    "observed_negative_log_likelihood": -8321.99141280094,
+    "observation_variance_standardized": 0.030378703563171648
+  },
+  {
+    "iteration": 30,
+    "observed_negative_log_likelihood": -8322.408801687558,
+    "observation_variance_standardized": 0.030378806485147413
+  },
+  {
+    "iteration": 31,
+    "observed_negative_log_likelihood": -8322.795117428663,
+    "observation_variance_standardized": 0.03037890584447513
+  },
+  {
+    "iteration": 32,
+    "observed_negative_log_likelihood": -8323.152751409407,
+    "observation_variance_standardized": 0.030379001688087756
+  },
+  {
+    "iteration": 33,
+    "observed_negative_log_likelihood": -8323.483922961294,
+    "observation_variance_standardized": 0.030379094071633007
+  },
+  {
+    "iteration": 34,
+    "observed_negative_log_likelihood": -8323.790688600398,
+    "observation_variance_standardized": 0.03037918305828928
+  },
+  {
+    "iteration": 35,
+    "observed_negative_log_likelihood": -8324.074951325476,
+    "observation_variance_standardized": 0.030379268717621387
+  },
+  {
+    "iteration": 36,
+    "observed_negative_log_likelihood": -8324.338469875967,
+    "observation_variance_standardized": 0.03037935112465379
+  },
+  {
+    "iteration": 37,
+    "observed_negative_log_likelihood": -8324.582867845898,
+    "observation_variance_standardized": 0.030379430358853356
+  },
+  {
+    "iteration": 38,
+    "observed_negative_log_likelihood": -8324.809642581457,
+    "observation_variance_standardized": 0.03037950650333291
+  },
+  {
+    "iteration": 39,
+    "observed_negative_log_likelihood": -8325.020173797277,
+    "observation_variance_standardized": 0.030379579644041636
+  },
+  {
+    "iteration": 40,
+    "observed_negative_log_likelihood": -8325.215731862509,
+    "observation_variance_standardized": 0.03037964986906726
+  },
+  {
+    "iteration": 41,
+    "observed_negative_log_likelihood": -8325.397485721063,
+    "observation_variance_standardized": 0.030379717267987508
+  },
+  {
+    "iteration": 42,
+    "observed_negative_log_likelihood": -8325.566510420065,
+    "observation_variance_standardized": 0.030379781931265625
+  },
+  {
+    "iteration": 43,
+    "observed_negative_log_likelihood": -8325.723794233087,
+    "observation_variance_standardized": 0.030379843949759545
+  },
+  {
+    "iteration": 44,
+    "observed_negative_log_likelihood": -8325.870245365282,
+    "observation_variance_standardized": 0.030379903414232738
+  },
+  {
+    "iteration": 45,
+    "observed_negative_log_likelihood": -8326.006698245685,
+    "observation_variance_standardized": 0.030379960414945045
+  },
+  {
+    "iteration": 46,
+    "observed_negative_log_likelihood": -8326.133919407626,
+    "observation_variance_standardized": 0.03038001504130122
+  },
+  {
+    "iteration": 47,
+    "observed_negative_log_likelihood": -8326.252612966526,
+    "observation_variance_standardized": 0.030380067381539273
+  },
+  {
+    "iteration": 48,
+    "observed_negative_log_likelihood": -8326.363425713394,
+    "observation_variance_standardized": 0.030380117522429882
+  },
+  {
+    "iteration": 49,
+    "observed_negative_log_likelihood": -8326.466951827788,
+    "observation_variance_standardized": 0.030380165549096807
+  },
+  {
+    "iteration": 50,
+    "observed_negative_log_likelihood": -8326.563737242453,
+    "observation_variance_standardized": 0.030380211544789898
+  },
+  {
+    "iteration": 51,
+    "observed_negative_log_likelihood": -8326.654283663833,
+    "observation_variance_standardized": 0.03038025559074627
+  },
+  {
+    "iteration": 52,
+    "observed_negative_log_likelihood": -8326.739052279861,
+    "observation_variance_standardized": 0.030380297766047535
+  },
+  {
+    "iteration": 53,
+    "observed_negative_log_likelihood": -8326.818467165465,
+    "observation_variance_standardized": 0.030380338147548272
+  },
+  {
+    "iteration": 54,
+    "observed_negative_log_likelihood": -8326.892918413125,
+    "observation_variance_standardized": 0.03038037680977246
+  },
+  {
+    "iteration": 55,
+    "observed_negative_log_likelihood": -8326.962764997334,
+    "observation_variance_standardized": 0.03038041382488428
+  },
+  {
+    "iteration": 56,
+    "observed_negative_log_likelihood": -8327.028337406655,
+    "observation_variance_standardized": 0.03038044926265115
+  },
+  {
+    "iteration": 57,
+    "observed_negative_log_likelihood": -8327.08994004628,
+    "observation_variance_standardized": 0.030380483190419607
+  },
+  {
+    "iteration": 58,
+    "observed_negative_log_likelihood": -8327.147853436994,
+    "observation_variance_standardized": 0.03038051567313705
+  },
+  {
+    "iteration": 59,
+    "observed_negative_log_likelihood": -8327.202336227954,
+    "observation_variance_standardized": 0.03038054677333876
+  },
+  {
+    "iteration": 60,
+    "observed_negative_log_likelihood": -8327.253627028615,
+    "observation_variance_standardized": 0.03038057655118594
+  },
+  {
+    "iteration": 61,
+    "observed_negative_log_likelihood": -8327.301946089428,
+    "observation_variance_standardized": 0.03038060506451493
+  },
+  {
+    "iteration": 62,
+    "observed_negative_log_likelihood": -8327.347496828797,
+    "observation_variance_standardized": 0.030380632368850337
+  },
+  {
+    "iteration": 63,
+    "observed_negative_log_likelihood": -8327.390467231917,
+    "observation_variance_standardized": 0.030380658517467157
+  },
+  {
+    "iteration": 64,
+    "observed_negative_log_likelihood": -8327.431031125308,
+    "observation_variance_standardized": 0.03038068356144906
+  },
+  {
+    "iteration": 65,
+    "observed_negative_log_likelihood": -8327.469349339837,
+    "observation_variance_standardized": 0.030380707549750273
+  },
+  {
+    "iteration": 66,
+    "observed_negative_log_likelihood": -8327.505570772197,
+    "observation_variance_standardized": 0.030380730529219184
+  },
+  {
+    "iteration": 67,
+    "observed_negative_log_likelihood": -8327.539833354982,
+    "observation_variance_standardized": 0.03038075254471997
+  },
+  {
+    "iteration": 68,
+    "observed_negative_log_likelihood": -8327.572264941156,
+    "observation_variance_standardized": 0.03038077363916056
+  },
+  {
+    "iteration": 69,
+    "observed_negative_log_likelihood": -8327.60298411195,
+    "observation_variance_standardized": 0.030380793853558352
+  },
+  {
+    "iteration": 70,
+    "observed_negative_log_likelihood": -8327.632100916662,
+    "observation_variance_standardized": 0.03038081322712456
+  },
+  {
+    "iteration": 71,
+    "observed_negative_log_likelihood": -8327.659717546489,
+    "observation_variance_standardized": 0.030380831797322164
+  },
+  {
+    "iteration": 72,
+    "observed_negative_log_likelihood": -8327.685928951018,
+    "observation_variance_standardized": 0.030380849599923307
+  },
+  {
+    "iteration": 73,
+    "observed_negative_log_likelihood": -8327.71082340458,
+    "observation_variance_standardized": 0.030380866669097145
+  },
+  {
+    "iteration": 74,
+    "observed_negative_log_likelihood": -8327.734483021606,
+    "observation_variance_standardized": 0.0303808830374571
+  },
+  {
+    "iteration": 75,
+    "observed_negative_log_likelihood": -8327.756984230155,
+    "observation_variance_standardized": 0.030380898736131427
+  },
+  {
+    "iteration": 76,
+    "observed_negative_log_likelihood": -8327.778398206021,
+    "observation_variance_standardized": 0.03038091379482126
+  },
+  {
+    "iteration": 77,
+    "observed_negative_log_likelihood": -8327.798791268264,
+    "observation_variance_standardized": 0.030380928241867562
+  },
+  {
+    "iteration": 78,
+    "observed_negative_log_likelihood": -8327.818225246725,
+    "observation_variance_standardized": 0.030380942104294158
+  },
+  {
+    "iteration": 79,
+    "observed_negative_log_likelihood": -8327.836757814503,
+    "observation_variance_standardized": 0.03038095540789879
+  },
+  {
+    "iteration": 80,
+    "observed_negative_log_likelihood": -8327.85444279616,
+    "observation_variance_standardized": 0.030380968177275612
+  },
+  {
+    "iteration": 81,
+    "observed_negative_log_likelihood": -8327.87133044993,
+    "observation_variance_standardized": 0.03038098043587695
+  },
+  {
+    "iteration": 82,
+    "observed_negative_log_likelihood": -8327.88746772882,
+    "observation_variance_standardized": 0.030380992206066666
+  },
+  {
+    "iteration": 83,
+    "observed_negative_log_likelihood": -8327.902898517234,
+    "observation_variance_standardized": 0.030381003509186513
+  },
+  {
+    "iteration": 84,
+    "observed_negative_log_likelihood": -8327.917663853379,
+    "observation_variance_standardized": 0.030381014365578957
+  },
+  {
+    "iteration": 85,
+    "observed_negative_log_likelihood": -8327.931802131458,
+    "observation_variance_standardized": 0.030381024794634805
+  },
+  {
+    "iteration": 86,
+    "observed_negative_log_likelihood": -8327.945349288146,
+    "observation_variance_standardized": 0.030381034814866745
+  },
+  {
+    "iteration": 87,
+    "observed_negative_log_likelihood": -8327.958338977087,
+    "observation_variance_standardized": 0.030381044443904544
+  },
+  {
+    "iteration": 88,
+    "observed_negative_log_likelihood": -8327.970802724012,
+    "observation_variance_standardized": 0.03038105369858601
+  },
+  {
+    "iteration": 89,
+    "observed_negative_log_likelihood": -8327.982770079532,
+    "observation_variance_standardized": 0.030381062594952626
+  },
+  {
+    "iteration": 90,
+    "observed_negative_log_likelihood": -8327.99426875099,
+    "observation_variance_standardized": 0.030381071148318152
+  },
+  {
+    "iteration": 91,
+    "observed_negative_log_likelihood": -8328.005324730118,
+    "observation_variance_standardized": 0.03038107937328101
+  },
+  {
+    "iteration": 92,
+    "observed_negative_log_likelihood": -8328.01596240783,
+    "observation_variance_standardized": 0.03038108728377221
+  },
+  {
+    "iteration": 93,
+    "observed_negative_log_likelihood": -8328.026204685026,
+    "observation_variance_standardized": 0.03038109489308134
+  },
+  {
+    "iteration": 94,
+    "observed_negative_log_likelihood": -8328.036073069597,
+    "observation_variance_standardized": 0.030381102213895377
+  },
+  {
+    "iteration": 95,
+    "observed_negative_log_likelihood": -8328.045587769942,
+    "observation_variance_standardized": 0.030381109258303896
+  },
+  {
+    "iteration": 96,
+    "observed_negative_log_likelihood": -8328.054767781166,
+    "observation_variance_standardized": 0.030381116037868344
+  },
+  {
+    "iteration": 97,
+    "observed_negative_log_likelihood": -8328.063630965024,
+    "observation_variance_standardized": 0.03038112256360408
+  },
+  {
+    "iteration": 98,
+    "observed_negative_log_likelihood": -8328.072194123379,
+    "observation_variance_standardized": 0.030381128846036984
+  },
+  {
+    "iteration": 99,
+    "observed_negative_log_likelihood": -8328.080473066297,
+    "observation_variance_standardized": 0.030381134895213782
+  },
+  {
+    "iteration": 100,
+    "observed_negative_log_likelihood": -8328.088482677711,
+    "observation_variance_standardized": 0.030381140720726993
+  },
+  {
+    "iteration": 101,
+    "observed_negative_log_likelihood": -8328.09623697376,
+    "observation_variance_standardized": 0.030381146331739287
+  },
+  {
+    "iteration": 102,
+    "observed_negative_log_likelihood": -8328.103749157657,
+    "observation_variance_standardized": 0.03038115173700361
+  },
+  {
+    "iteration": 103,
+    "observed_negative_log_likelihood": -8328.11103167263,
+    "observation_variance_standardized": 0.030381156944877873
+  },
+  {
+    "iteration": 104,
+    "observed_negative_log_likelihood": -8328.118096247654,
+    "observation_variance_standardized": 0.03038116196334586
+  },
+  {
+    "iteration": 105,
+    "observed_negative_log_likelihood": -8328.124953944287,
+    "observation_variance_standardized": 0.030381166800042395
+  },
+  {
+    "iteration": 106,
+    "observed_negative_log_likelihood": -8328.131615196655,
+    "observation_variance_standardized": 0.030381171462263188
+  },
+  {
+    "iteration": 107,
+    "observed_negative_log_likelihood": -8328.13808985145,
+    "observation_variance_standardized": 0.030381175956981626
+  },
+  {
+    "iteration": 108,
+    "observed_negative_log_likelihood": -8328.144387203907,
+    "observation_variance_standardized": 0.030381180290857932
+  },
+  {
+    "iteration": 109,
+    "observed_negative_log_likelihood": -8328.150516030026,
+    "observation_variance_standardized": 0.030381184470270193
+  },
+  {
+    "iteration": 110,
+    "observed_negative_log_likelihood": -8328.15648462122,
+    "observation_variance_standardized": 0.03038118850131829
+  },
+  {
+    "iteration": 111,
+    "observed_negative_log_likelihood": -8328.162300810078,
+    "observation_variance_standardized": 0.030381192389821864
+  },
+  {
+    "iteration": 112,
+    "observed_negative_log_likelihood": -8328.16797200061,
+    "observation_variance_standardized": 0.030381196141366598
+  },
+  {
+    "iteration": 113,
+    "observed_negative_log_likelihood": -8328.173505193241,
+    "observation_variance_standardized": 0.030381199761293998
+  },
+  {
+    "iteration": 114,
+    "observed_negative_log_likelihood": -8328.178907008503,
+    "observation_variance_standardized": 0.030381203254704427
+  },
+  {
+    "iteration": 115,
+    "observed_negative_log_likelihood": -8328.184183709724,
+    "observation_variance_standardized": 0.030381206626493705
+  },
+  {
+    "iteration": 116,
+    "observed_negative_log_likelihood": -8328.18934122395,
+    "observation_variance_standardized": 0.03038120988133797
+  },
+  {
+    "iteration": 117,
+    "observed_negative_log_likelihood": -8328.1943851619,
+    "observation_variance_standardized": 0.030381213023721407
+  },
+  {
+    "iteration": 118,
+    "observed_negative_log_likelihood": -8328.199320837297,
+    "observation_variance_standardized": 0.030381216057936464
+  },
+  {
+    "iteration": 119,
+    "observed_negative_log_likelihood": -8328.204153281371,
+    "observation_variance_standardized": 0.03038121898809747
+  },
+  {
+    "iteration": 120,
+    "observed_negative_log_likelihood": -8328.208887263118,
+    "observation_variance_standardized": 0.030381221818134983
+  },
+  {
+    "iteration": 121,
+    "observed_negative_log_likelihood": -8328.213527299691,
+    "observation_variance_standardized": 0.030381224551837494
+  },
+  {
+    "iteration": 122,
+    "observed_negative_log_likelihood": -8328.21807767578,
+    "observation_variance_standardized": 0.030381227192807374
+  },
+  {
+    "iteration": 123,
+    "observed_negative_log_likelihood": -8328.222542452677,
+    "observation_variance_standardized": 0.03038122974452109
+  },
+  {
+    "iteration": 124,
+    "observed_negative_log_likelihood": -8328.226925483697,
+    "observation_variance_standardized": 0.03038123221029629
+  },
+  {
+    "iteration": 125,
+    "observed_negative_log_likelihood": -8328.231230423873,
+    "observation_variance_standardized": 0.030381234593325944
+  },
+  {
+    "iteration": 126,
+    "observed_negative_log_likelihood": -8328.235460742837,
+    "observation_variance_standardized": 0.030381236896665335
+  },
+  {
+    "iteration": 127,
+    "observed_negative_log_likelihood": -8328.239619733227,
+    "observation_variance_standardized": 0.030381239123248537
+  },
+  {
+    "iteration": 128,
+    "observed_negative_log_likelihood": -8328.24371052298,
+    "observation_variance_standardized": 0.030381241275878785
+  },
+  {
+    "iteration": 129,
+    "observed_negative_log_likelihood": -8328.247736081654,
+    "observation_variance_standardized": 0.03038124335726766
+  },
+  {
+    "iteration": 130,
+    "observed_negative_log_likelihood": -8328.251699231765,
+    "observation_variance_standardized": 0.030381245370000944
+  },
+  {
+    "iteration": 131,
+    "observed_negative_log_likelihood": -8328.255602654357,
+    "observation_variance_standardized": 0.03038124731655828
+  },
+  {
+    "iteration": 132,
+    "observed_negative_log_likelihood": -8328.259448898172,
+    "observation_variance_standardized": 0.030381249199338108
+  },
+  {
+    "iteration": 133,
+    "observed_negative_log_likelihood": -8328.263240387421,
+    "observation_variance_standardized": 0.030381251020628906
+  },
+  {
+    "iteration": 134,
+    "observed_negative_log_likelihood": -8328.266979425953,
+    "observation_variance_standardized": 0.030381252782623686
+  },
+  {
+    "iteration": 135,
+    "observed_negative_log_likelihood": -8328.270668206935,
+    "observation_variance_standardized": 0.03038125448744716
+  },
+  {
+    "iteration": 136,
+    "observed_negative_log_likelihood": -8328.274308815939,
+    "observation_variance_standardized": 0.030381256137127343
+  },
+  {
+    "iteration": 137,
+    "observed_negative_log_likelihood": -8328.277903238848,
+    "observation_variance_standardized": 0.0303812577336134
+  },
+  {
+    "iteration": 138,
+    "observed_negative_log_likelihood": -8328.281453365073,
+    "observation_variance_standardized": 0.030381259278781048
+  },
+  {
+    "iteration": 139,
+    "observed_negative_log_likelihood": -8328.284960994819,
+    "observation_variance_standardized": 0.030381260774438822
+  },
+  {
+    "iteration": 140,
+    "observed_negative_log_likelihood": -8328.288427841657,
+    "observation_variance_standardized": 0.030381262222316536
+  },
+  {
+    "iteration": 141,
+    "observed_negative_log_likelihood": -8328.29185553831,
+    "observation_variance_standardized": 0.030381263624073913
+  },
+  {
+    "iteration": 142,
+    "observed_negative_log_likelihood": -8328.295245641006,
+    "observation_variance_standardized": 0.03038126498132462
+  },
+  {
+    "iteration": 143,
+    "observed_negative_log_likelihood": -8328.298599631788,
+    "observation_variance_standardized": 0.03038126629559585
+  },
+  {
+    "iteration": 144,
+    "observed_negative_log_likelihood": -8328.30191892473,
+    "observation_variance_standardized": 0.030381267568384236
+  },
+  {
+    "iteration": 145,
+    "observed_negative_log_likelihood": -8328.30520486727,
+    "observation_variance_standardized": 0.03038126880110364
+  },
+  {
+    "iteration": 146,
+    "observed_negative_log_likelihood": -8328.308458745181,
+    "observation_variance_standardized": 0.03038126999514096
+  },
+  {
+    "iteration": 147,
+    "observed_negative_log_likelihood": -8328.311681784453,
+    "observation_variance_standardized": 0.030381271151801448
+  },
+  {
+    "iteration": 148,
+    "observed_negative_log_likelihood": -8328.314875155123,
+    "observation_variance_standardized": 0.030381272272361932
+  },
+  {
+    "iteration": 149,
+    "observed_negative_log_likelihood": -8328.318039973166,
+    "observation_variance_standardized": 0.030381273358048137
+  },
+  {
+    "iteration": 150,
+    "observed_negative_log_likelihood": -8328.321177305372,
+    "observation_variance_standardized": 0.03038127441003884
+  }
+]

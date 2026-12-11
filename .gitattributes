@@ -1,0 +1,6 @@
+# Preserve exact distributed bytes for the checksum manifest.
+* -text
+*.pdf binary
+*.npz binary
+*.pt binary
+*.png binary

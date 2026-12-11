@@ -1,0 +1,92 @@
+[
+  {
+    "effects": false,
+    "seed": 201,
+    "delta_mnat": -0.041570096237134035,
+    "ci_low": -0.12274198624440802,
+    "ci_high": 0.043050781500291874,
+    "positive_decision": false,
+    "optimizer_success": true
+  },
+  {
+    "effects": false,
+    "seed": 202,
+    "delta_mnat": -0.1567061066329783,
+    "ci_low": -0.5203144188367552,
+    "ci_high": 0.174234453855945,
+    "positive_decision": false,
+    "optimizer_success": true
+  },
+  {
+    "effects": false,
+    "seed": 203,
+    "delta_mnat": -0.13848849775661015,
+    "ci_low": -0.2846590996156572,
+    "ci_high": -0.004572342351171269,
+    "positive_decision": false,
+    "optimizer_success": true
+  },
+  {
+    "effects": false,
+    "seed": 204,
+    "delta_mnat": -0.13504651632603573,
+    "ci_low": -0.2866011055997679,
+    "ci_high": 0.016508072947696482,
+    "positive_decision": false,
+    "optimizer_success": true
+  },
+  {
+    "effects": false,
+    "seed": 205,
+    "delta_mnat": -0.028854429988145705,
+    "ci_low": -0.3053025595552403,
+    "ci_high": 0.3110154260897814,
+    "positive_decision": false,
+    "optimizer_success": true
+  },
+  {
+    "effects": true,
+    "seed": 201,
+    "delta_mnat": 82.13201211582926,
+    "ci_low": 60.24667030019638,
+    "ci_high": 109.57422195358886,
+    "positive_decision": true,
+    "optimizer_success": true
+  },
+  {
+    "effects": true,
+    "seed": 202,
+    "delta_mnat": 49.31045903136913,
+    "ci_low": 35.02084448668057,
+    "ci_high": 59.86839989273999,
+    "positive_decision": true,
+    "optimizer_success": true
+  },
+  {
+    "effects": true,
+    "seed": 203,
+    "delta_mnat": 42.255987829873995,
+    "ci_low": 22.2356669571912,
+    "ci_high": 62.276308702556804,
+    "positive_decision": true,
+    "optimizer_success": true
+  },
+  {
+    "effects": true,
+    "seed": 204,
+    "delta_mnat": 46.863273849350804,
+    "ci_low": 30.17701179853804,
+    "ci_high": 63.549535900163576,
+    "positive_decision": true,
+    "optimizer_success": true
+  },
+  {
+    "effects": true,
+    "seed": 205,
+    "delta_mnat": 48.29295136016634,
+    "ci_low": 22.363191624021947,
+    "ci_high": 74.22271109631073,
+    "positive_decision": true,
+    "optimizer_success": true
+  }
+]

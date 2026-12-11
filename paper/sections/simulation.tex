@@ -1,0 +1,78 @@
+\section{Simulation study: temporal structure and residual correction}\label{sec:simulation}
+
+The second study asks whether explicit dynamics improve recovery of genuinely hidden measurements and whether a nonlinear residual correction adds value. It uses a separate, deliberately misspecified simulation benchmark. Its units, targets, splits, and numerical results are distinct from the empirical study; it does not establish recovery performance on real missing pupil observations.
+
+\subsection{Data, partitions, and hidden targets}
+
+Three independently generated datasets (seeds 17, 53, and 91) each contain 24 simulated participants and four 192-second recordings at 10~Hz. Each recording contains four randomly ordered 48-second contexts, sustained effects smoothed with a 4-second time constant, and transient responses to context transitions and additional events. Transients use the Hoeks--Levelt-shaped kernel $h(t)=(t/0.93)^{10.1}\exp[10.1(1-t/0.93)]$ \citep{hoeks1993}; additional events have gaps $6+\operatorname{Exponential}(14)$ seconds. Participant offsets have standard deviation 0.6. Mean context effects are $(0,0.35,-0.25,0.15)$ with participant standard deviation 0.07, and event gains follow $\mathcal{N}(0.6,0.12^2)$. Slow drift has a 100-second time constant and innovation standard deviation 0.014; the fast process follows an AR(2) model, $f_t=1.3f_{t-1}-0.42f_{t-2}+\zeta_t$, with innovation standard deviation 0.025. Student-$t_4$ measurement errors have per-recording scales sampled uniformly from 0.035--0.065; 0.2\% of samples receive $\pm1.5$ outliers. Each recording has 30 missing bursts of 3--11 samples and three dropouts of 10--30 samples, independently placed, producing approximately 9.8--10.1\% missingness in retained windows. These simulated signals are not calibrated physiological measurements.
+
+Nonoverlapping 16-second windows contain 160 samples and must retain at least 80\% native observed coverage. A fixed participant permutation (seed 2026) assigns 16 participants to training, four to validation, and four to testing in each dataset. Recording indices 0--2 are available for fitting and tuning. One mean and standard deviation, computed from observed training values, standardize every partition; windows are not individually centered. The primary test contains unseen participants at recording indices 0--2. Secondary tests use recording index 3 for training participants and, separately, unseen participants. These are synthetic recording-index holdouts, not transfer tests between distinct real narratives.
+
+For a window $\mathbf{x}_i\in\mathbb{R}^{160}$, let $\mathbf{m}_i$ indicate native observed values and $\mathbf{g}_i\leq\mathbf{m}_i$ indicate artificial targets. Every method receives only $\mathbf{o}_i=\mathbf{m}_i\odot(1-\mathbf{g}_i)$. A seeded rule selects a fully observed 44-sample stretch and places centered gaps of 5, 10, 20, or 40 samples (0.5, 1, 2, or 4~seconds), retaining flanking observations. Windows without an eligible stretch are excluded for all methods. Across datasets there are 330 primary gaps per length, 463 secondary recording-index gaps, and 114 double-holdout gaps. Scoring uses only concealed, originally observed targets; native missing positions provide no ground truth.
+
+\subsection{Temporal model and staged nonlinear correction}
+
+The latent state consists of a constant offset, slow AR(1) drift, and fast AR(1) variation:
+\begin{align}
+\mathbf{a}_t&=F\mathbf{a}_{t-1}+\mathbf{w}_t,
+&\mathbf{w}_t&\sim\mathcal{N}(0,Q),\nonumber\\
+x_t&=\mathbf{1}^{\top}\mathbf{a}_t+\mathbf{d}_t^{\top}\boldsymbol\gamma+\epsilon_t,
+&\epsilon_t&\sim\mathcal{N}(0,\sigma_e^2),\label{eq:ssm}
+\end{align}
+where $F=\operatorname{diag}(1,e^{-0.1/60},\phi_f)$ and $Q=\operatorname{diag}(0,q_s,q_f)$. The offset prior variance is one; the other initial variances are stationary. Training likelihood estimates $(\phi_f,q_s,q_f,\sigma_e^2)$ using L-BFGS-B under the no-input model. All temporal variants share this covariance; generalized least squares on Kalman-whitened data estimates their input coefficients.
+
+The known design contains three context contrasts smoothed with a fixed 2-second time constant and five event-response cascade columns. With $\rho=e^{-0.1/0.3}$ and event input $u_t$, the cascade obeys $c_{1,t}=\rho c_{1,t-1}+(1-\rho)u_t$ and $c_{k,t}=\rho c_{k,t-1}+(1-\rho)c_{k-1,t-1}$. The variants are SSM0 (no inputs), SSM-S (sustained inputs), SSM-T (transient inputs), and SSM-ST (both). Design columns derive from known stimuli, never hidden pupil targets. Missing observations skip Kalman updates \citep{kalman1960}; a Rauch--Tung--Striebel smoother supplies the conditional signal mean $\mathbf{b}_i$ using visible measurements on both sides of a gap \citep{rauch1965}. States reset at each 16-second window. Input-driven models additionally receive precomputed stimulus history, which the window baselines do not receive.
+
+A residual VAE encodes visible residuals $\mathbf{r}_i=\mathbf{x}_i-\mathbf{b}_i$ and their mask into four Gaussian latent coordinates. The staged estimate is
+\begin{equation}
+\widehat{\mathbf{x}}_i=\mathbf{b}_i+\lambda f_\theta\!\left(\mu_\phi(\mathbf{r}_i\odot\mathbf{o}_i,\mathbf{o}_i)\right),
+\qquad \lambda\in\{0,0.25,0.5,0.75,1\}.\label{eq:hybrid}
+\end{equation}
+Validation participant-macro gap RMSE selects $\lambda$ for each fit; allowing zero explicitly tests whether the nonlinear component is useful. An unshrunk $\lambda=1$ variant provides an ablation. This is a staged point estimator, not a jointly fitted probabilistic model; no exact hybrid likelihood or calibrated hybrid intervals are claimed.
+
+Comparators are interpolation, masked rank-four alternating least squares (80 updates), PPCA observed-data EM (100 updates), an MLP VAE, a CNN VAE, SSM0, and SSM-ST. The MLP has 15,977 parameters and the CNN 26,992; both have four latent coordinates, but observation models and capacities differ. The CNN encoder uses channels $2\!\to\!8\!\to\!16$ and a $4\!\to\!64\!\to\!320$ mean/scale decoder; the residual model uses the same CNN architecture. Neural training hides artificial gaps from inputs while scoring Gaussian likelihood on native observed training targets, with a unit-weight KL penalty. The smoother also hides artificial targets before residual construction. Adam uses learning rate $10^{-3}$, batch size 64, gradient clipping at 10, at most 160 epochs, and patience 25. Checkpoints minimize pooled validation gap RMSE; final evaluation and $\lambda$ selection use participant-macro scores. Two optimizer seeds (17 and 29) are used per dataset. Equal masks and measurement context do not imply equal objectives, model capacity, or stimulus information.
+
+\subsection{Evaluation and results}
+
+For participant $p$ and gap length $L$, RMSE pools squared errors only over that participant's artificial targets. Optimizer-seed scores are averaged within participant and gap length, followed by equal averaging over participants, lengths, and simulator datasets. Descriptive 95\% intervals use 10,000 hierarchical percentile bootstrap draws (seed 123), resampling datasets and then participants. With three datasets and four primary test participants per dataset, uncertainty is coarse and comparisons are exploratory.
+
+\begin{table}[t]
+\centering\small
+\caption{Synthetic unseen-participant gap recovery. RMSE is in training-standardized units and averages four gap lengths. Only input-driven models receive stimulus features.}\label{tab:gap}
+\begin{tabular}{lr}
+\toprule
+Method & Mean gap RMSE $\downarrow$\\
+\midrule
+Interpolation & 0.2217\\
+Masked rank four & 0.2503\\
+PPCA & 0.2431\\
+MLP VAE & 0.2544\\
+CNN VAE & 0.2857\\
+SSM0: no stimulus inputs & 0.2043\\
+SSM-ST: sustained and transient inputs & 0.1683\\
+Hybrid, $\lambda=1$ & 0.1692\\
+Hybrid, validation-selected $\lambda$ & 0.1683\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validated hybrid improves over interpolation by 0.0534 [0.0352, 0.0699] and over PPCA by 0.0748 [0.0393, 0.1128] (Table~\ref{tab:gap}). However, its improvement over SSM-ST is $-0.0000018$ [$-0.0000313$, $0.0000295$]. Validation selects $\lambda=0$ in four of six fits and $0.25$ in two. Thus, improved recovery is supported for the temporal procedure under this simulator, while incremental nonlinear benefit is not established. SSM0 improves without stimulus inputs; additional gains of SSM-ST cannot be attributed solely to architecture. On the recording-index holdout, SSM-ST and the hybrid both score 0.1805, versus 0.2321 for interpolation and 0.2413 for PPCA. On the double holdout, their respective scores are 0.1707, 0.1707, 0.2137, and 0.2297.
+
+\begin{table}[t]
+\centering\small
+\caption{Synthetic one-step prediction by temporal variants. Log density uses only preceding measurements. Coverage refers to nominal 90\% intervals; the evaluation criterion is 87--93\%.}\label{tab:predictive}
+\begin{tabular}{lrrr}
+\toprule
+Model & Nats/sample $\uparrow$ & Coverage & Innovation ACF1\\
+\midrule
+SSM0 & 0.2409 & 94.6\% & 0.040\\
+SSM-S & 0.2431 & 94.6\% & 0.040\\
+SSM-T & 0.2988 & 96.3\% & $-0.096$\\
+SSM-ST & 0.3010 & 96.4\% & $-0.096$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sequential predictive density is evaluated only for SSM variants, before each target observation enters the filter. Bidirectional imputation is not scored as forecasting. SSM-ST improves over SSM0 by 60.2 [35.6, 78.2] millinats/sample, predominantly through transient inputs (Table~\ref{tab:predictive}). Its 96.4\% coverage nevertheless fails the calibration criterion, and residual temporal dependence remains. Estimating covariance before adding input means may retain variance attributable to omitted inputs; heavy tails and structural misspecification provide other possible explanations. These mechanisms were not separately identified. A small diagnostic detects positive input effects in 0/5 null and 5/5 effect-present simulations, which is insufficient to estimate population false-positive rates or power reliably.
+
+Full noisy generation is checked separately through amplitude and slope Wasserstein-1 distances and mean absolute autocorrelation discrepancy at 0.1, 1, and 3~seconds. SSM-ST yields slope discrepancy 0.554 and ACF discrepancy 0.048, versus 1.282 and 0.157 for PPCA. Amplitude discrepancies remain substantial (0.774 versus 0.809). SSM generation conditions on known stimuli, whereas PPCA/VAE generation is unconditional; these summaries are diagnostics, not a matched conditional-likelihood comparison or validation of the hybrid's uncertainty.

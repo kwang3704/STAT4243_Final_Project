@@ -1,0 +1,11 @@
+{
+  "run_id": "pytorch_20261111T003423Z_83c637",
+  "executed_at_utc": "2026-11-11T00:34:39.536628+00:00",
+  "execution_location": "Google Colab",
+  "visible_notebook_model_and_training_functions_supplied": true,
+  "data_sha256": "88bdd9647ba80c782d87f0f43c907af873a732f1ce4fdc765b4752a50a50fa1c",
+  "device": "cpu",
+  "dtype": "torch.float64",
+  "original_numpy_results_preserved": true,
+  "assistance": "AI-assisted code preparation and verification; see docs/AI_USE.md."
+}

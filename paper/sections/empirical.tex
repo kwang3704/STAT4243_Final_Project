@@ -1,0 +1,62 @@
+\section{Empirical study: naturalistic pupil windows}\label{sec:empirical}
+
+\subsection{Data, preprocessing, and fixed partitions}
+
+We evaluated compact representations of pupil recordings from the laboratory eye-tracking component of StudyForrest Phase~2 \citep{hanke2016}. The source contains 15 participants and eight segments of the same film. An initial audit covered 120 recordings and 107,973,447 native samples; the implemented experiment uses only runs~1--3: 45 recordings and 39,904,411 native samples. These are public movie-viewing recordings, not an audio-only listening experiment. Pupil measurements remain in arbitrary recorded units; neither a conversion to millimeters nor an interpretation as pupil diameter was established. Gaze coordinates support validity screening but are not prediction targets.
+
+The pipeline preserves missingness rather than interpolating across it. We removed the first and last 32~s of each recording, marked nonfinite gaze or pupil values and nonpositive pupil values invalid, and padded invalid intervals by 200~ms on each side. A fourth-order, 4~Hz Butterworth filter was applied forward and backward separately within valid intervals; an additional 500~ms was excluded at each interval edge. A 100~ms bin was retained only when all 100 native samples were valid. Thus, filtering never crosses a recording boundary or fills a missing interval. Nonoverlapping 16~s windows contain 160 original-time-aligned bins at 10~Hz and require at least 128 observed bins. These explicit decisions make the analysis reproducible; they do not establish that the retained subset is representative of all recorded behavior.
+
+Of 2,295 candidate windows inside the trimmed boundaries, 775 passed quality control. Run~1 supplies 229 training windows from 10 participants (32,390 observed positions); run~2 supplies 274 validation windows from 13 participants (39,578 positions); run~3 supplies 272 test windows from 12 participants (39,883 positions). There are 13 distinct retained participants overall. Two test participants have no retained training windows, while the other ten also contribute training data. This is therefore a preassigned segment split with overlapping participant sets, not a designed evaluation on entirely unseen participants. All segments belong to one film. Trimming provides a boundary buffer, but exclusion of repeated film content across runs was not independently verified.
+
+One global mean, 1495.9577, and standard deviation, 555.3050, were estimated from observed training entries and applied unchanged to every partition. No window-specific centering was performed. This retains absolute level differences and prevents validation or test observations from determining normalization.
+
+\subsection{Matched latent dimension and explicit observation models}
+
+For window $i$, let $\widetilde{x}_i\in\mathbb{R}^{160}$ denote standardized observations, $m_{ij}\in\{0,1\}$ their validity mask, and $O_i=\{j:m_{ij}=1\}$. All three approaches use four latent coordinates.
+
+\textbf{Masked rank-four reconstruction.} We fitted loadings $W\in\mathbb{R}^{160\times4}$ and window scores $z_i$ by alternating least squares, minimizing
+\begin{equation}
+\sum_i\sum_{j\in O_i}\left(\widetilde{x}_{ij}-\mu_j-(Wz_i)_j\right)^2,
+\end{equation}
+with observed-coordinate training means $\mu$ fixed and a $10^{-8}$ ridge added to least-squares solves. New window scores are inferred from their observed positions with $\mu,W$ frozen. This is a masked low-rank fit, not ordinary PCA applied to zero-imputed data. It has no fitted generative prior.
+
+\textbf{Probabilistic PCA.} PPCA specifies $z_i\sim\mathcal{N}(0,I_4)$ and $\widetilde{x}_i\mid z_i\sim\mathcal{N}(\mu+Wz_i,\sigma^2I)$ \citep{tipping1999}. Observed-data expectation--maximization integrates out unavailable coordinates. Reconstruction uses the posterior latent-signal mean $\mu+W\mathbb{E}[z_i\mid\widetilde{x}_{i,O_i}]$, not the trivial conditional expectation of an already observed measurement.
+
+\textbf{Mask-aware multilayer-perceptron VAE.} The implemented prototype is an MLP, rather than the convolutional architecture considered earlier. Its encoder receives 160 standardized values, numerically filled with zero at missing positions, concatenated with 160 mask entries. A 320--32 tanh layer produces four posterior means and four diagonal log variances. The decoder is 4--32--160 with tanh in the hidden layer, a standard-normal latent prior, and one learned isotropic Gaussian observation variance. The model contains 15,977 parameters. Missing coordinates contribute no likelihood term. Following variational learning \citep{kingma2014}, the minimized objective is
+\begin{equation}
+\mathcal{L}=\frac{1}{B}\sum_{i=1}^{B}\left[
+\mathbb{E}_{q_\phi}\!\left[-\sum_{j\in O_i}\log p_\theta(\widetilde{x}_{ij}\mid z_i)\right]
++D_{\mathrm{KL}}\!\left(q_\phi(z_i\mid\widetilde{x}_{i,O_i},m_i)\|\mathcal{N}(0,I_4)\right)
+\right].
+\end{equation}
+There is one KL term per window, with weight one; likelihood terms are summed over its observed positions. Training samples windows uniformly, whereas evaluation weights participants equally. Both probabilistic models assume ignorable missingness and conditionally independent residual noise. Shared latent variables can induce dependence across window positions, but neither model specifies a temporal state-transition law. Equal latent dimension does not isolate nonlinearity: parameter counts, inference, objectives, and optimization also differ.
+
+\subsection{Optimization and evaluation}
+
+VAE training used Adam, three seeds (17, 29, 43), and a maximum of 120 epochs. Validation participant-macro RMSE determined checkpoint restoration; global fitted parameters were then frozen. Appendix~\ref{app:optimization} gives the optimizer and numerical bounds. Reconstruction is $f_\theta(\mathbb{E}_q[z])$, which generally differs from $\mathbb{E}_q[f_\theta(z)]$.
+
+The primary score first pools squared errors across each participant's observed positions and windows, takes that participant's RMSE, and then averages the 12 test-participant RMSEs equally. The score is expressed in raw recorded pupil units. Test windows are unseen during parameter fitting, but their observed entries are supplied for latent inference and those same entries are scored. Consequently, this evaluates observed-input compression and reconstruction, not forecasting or accuracy on deliberately hidden measurements. No seed was selected using test performance.
+
+\subsection{Results and generative checks}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Participant-macro observed-input reconstruction RMSE in arbitrary recorded pupil units. Lower is better. The linear fits use NumPy; VAE results come from the separate verified PyTorch execution.}
+\label{tab:empirical-results}
+\begin{tabular}{lrrr}
+\toprule
+Model & Train & Validation & Test \\
+\midrule
+Masked rank four & 88.627 & 120.072 & 105.481 \\
+PPCA & 88.350 & 119.584 & 105.103 \\
+VAE, seed 17 & 114.077 & 158.476 & 142.601 \\
+VAE, seed 29 & 112.261 & 157.290 & 141.611 \\
+VAE, seed 43 & 118.632 & 159.360 & 154.055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:empirical-results} shows no reconstruction advantage for this VAE under the tested budget. Its mean test RMSE is 146.089, with a seed standard deviation of 6.916; this dispersion is not a population confidence interval. PPCA and masked rank four score 105.103 and 105.481, respectively; their small difference remains descriptive. The masked fit stopped after 22 iterations. PPCA reached its 150-iteration cap with relative negative-log-likelihood change $3.77\times10^{-7}$, above its $10^{-7}$ tolerance. Every VAE reached 120 epochs and restored epoch 119, the penultimate epoch under one-based numbering. These fits therefore do not establish converged or best-attainable performance for either probabilistic model family.
+
+We separately generated 272 independent prior samples per probabilistic fit, applying the empirical test masks without conditioning generation on test pupil values. Full observations include noise, $\widetilde{x}=f_\theta(z)+\sigma\epsilon$; decoder means alone are not full samples. Observed windows have mean within-window standard deviation 143.45 and mean adjacent-bin correlation 0.980 at a 100~ms lag. PPCA noisy samples yield 139.27 and 0.460; VAE noisy samples yield standard deviations 369.05--371.57 and correlations 0.059--0.070 across seeds. By comparison, noise-free prior decoder means have correlations 0.996 for PPCA and 0.894--0.965 for the VAE. Thus, matching amplitude or obtaining smooth decoder curves does not establish realistic observation-level temporal structure. These descriptive checks identify residual-noise specification as a priority for subsequent modeling, while stopping short of a causal diagnosis or a claim about physiological mechanisms.

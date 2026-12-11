@@ -1,0 +1,50 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "torch": "2.15.0+cpu",
+  "data_seeds": [
+    17,
+    53,
+    91
+  ],
+  "train_seeds": [
+    17,
+    29
+  ],
+  "split_seed": 2026,
+  "participants": {
+    "train": [
+      19,
+      12,
+      20,
+      9,
+      3,
+      15,
+      16,
+      0,
+      22,
+      11,
+      13,
+      1,
+      6,
+      2,
+      14,
+      18
+    ],
+    "validation": [
+      17,
+      8,
+      21,
+      5
+    ],
+    "test": [
+      23,
+      7,
+      4,
+      10
+    ]
+  },
+  "epochs": 160,
+  "seconds": 77.0395336151123,
+  "scope": "New simulation; adapted implementations, not replication of partner archives."
+}

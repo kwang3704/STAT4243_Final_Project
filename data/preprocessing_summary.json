@@ -1,0 +1,301 @@
+{
+  "created_utc": "2026-11-09T22:27:08.990472+00:00",
+  "archive_name": "StudyForrest_Raw_Data.zip",
+  "selected_recordings": 45,
+  "all_selected_checksums_match": true,
+  "source_download_manifest_sha256": "f0eb79a3c3175b8e3cfb89f05aa63372812c8d4120f64221feeb04829e441d35",
+  "source_metadata_sha256": "8f5f11d9688109515382602257e04a27f9e72db1c703cf59a4ad6198a6b384f3",
+  "native_samples": 39904411,
+  "native_participant_hours": 11.084558611111111,
+  "native_invalid_samples": 1514116,
+  "boundary_purged_samples": 2880000,
+  "retained_samples_after_filter_and_edges": 25160381,
+  "full_100ms_bins_inside_purge": 370221,
+  "retained_100ms_bins": 245535,
+  "native_full_16s_windows": 2475,
+  "boundary_purge_discarded_16s_windows": 180,
+  "candidate_16s_windows_inside_purge": 2295,
+  "coverage_discarded_windows_at_80": 1520,
+  "retained_windows": 775,
+  "participants_audited": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "participants_with_zero_eligible_windows": [
+    23,
+    31
+  ],
+  "by_split": {
+    "train": {
+      "participants_audited": 15,
+      "recordings": 15,
+      "native_samples": 13531188,
+      "candidate_windows": 780,
+      "windows_80": 229,
+      "participants_with_windows_80": 10,
+      "windows_90": 85,
+      "participants_with_windows_90": 10,
+      "windows_95": 44,
+      "participants_with_windows_95": 9,
+      "windows_100": 36,
+      "participants_with_windows_100": 8
+    },
+    "validation": {
+      "participants_audited": 15,
+      "recordings": 15,
+      "native_samples": 13231518,
+      "candidate_windows": 765,
+      "windows_80": 274,
+      "participants_with_windows_80": 13,
+      "windows_90": 131,
+      "participants_with_windows_90": 10,
+      "windows_95": 77,
+      "participants_with_windows_95": 10,
+      "windows_100": 67,
+      "participants_with_windows_100": 10
+    },
+    "test": {
+      "participants_audited": 15,
+      "recordings": 15,
+      "native_samples": 13141705,
+      "candidate_windows": 750,
+      "windows_80": 272,
+      "participants_with_windows_80": 12,
+      "windows_90": 154,
+      "participants_with_windows_90": 11,
+      "windows_95": 98,
+      "participants_with_windows_95": 10,
+      "windows_100": 84,
+      "participants_with_windows_100": 10
+    }
+  },
+  "windows_npz_sha256": "88bdd9647ba80c782d87f0f43c907af873a732f1ce4fdc765b4752a50a50fa1c",
+  "validation": "Checksums, sample accounting, purged window bounds, fixed run-to-split map, mask/NaN consistency, and threshold monotonicity passed",
+  "interpretive_limit": "Public film data support a computational within-film reference experiment; no psychological or mechanistic identification is established",
+  "movie_frame_boundary_observations": [
+    {
+      "participant": 22,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21747.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 22,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 23,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21748.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 23,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 24,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21747.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 24,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 25,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21748.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 25,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 26,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21747.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 26,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21247.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 27,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 27,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 28,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21747.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 28,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 29,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 29,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21247.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 30,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 30,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21247.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 31,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 31,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 32,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 32,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 33,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21748.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 33,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 34,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21745.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 34,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21247.0,
+      "right_first_frame_after_purge": 797.0
+    },
+    {
+      "participant": 35,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21747.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 35,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21248.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 36,
+      "left_run": 1,
+      "right_run": 2,
+      "left_last_frame_after_purge": 21746.0,
+      "right_first_frame_after_purge": 798.0
+    },
+    {
+      "participant": 36,
+      "left_run": 2,
+      "right_run": 3,
+      "left_last_frame_after_purge": 21247.0,
+      "right_first_frame_after_purge": 797.0
+    }
+  ],
+  "movie_frame_index_note": "Movie-frame numbering restarts within each film segment. These recording-local indices cannot independently verify repeated video content across segments. The 32-second purge is a conservative protocol choice, not a measured overlap bound."
+}

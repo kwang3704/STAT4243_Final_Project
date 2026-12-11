@@ -1,0 +1,14 @@
+{
+  "17": {
+    "validation_reconstruction_max_absolute_error": 0.0,
+    "passed": true
+  },
+  "29": {
+    "validation_reconstruction_max_absolute_error": 0.0,
+    "passed": true
+  },
+  "43": {
+    "validation_reconstruction_max_absolute_error": 0.0,
+    "passed": true
+  }
+}

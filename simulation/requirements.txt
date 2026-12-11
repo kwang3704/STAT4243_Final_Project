@@ -1,0 +1,7 @@
+# Installation ranges; the archived run used requirements-recorded.txt.
+# Use Python 3.12 to match the recorded interpreter.
+numpy>=1.26,<3
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+torch>=2.4,<3
+numba>=0.60,<1

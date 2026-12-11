@@ -1,0 +1,10 @@
+{
+  "X": "N by 160 float64 pupil means in native arbitrary units; unavailable values are NaN",
+  "mask": "N by 160 boolean; true iff X position is an observed valid 100-ms mean",
+  "participant": "N integer source participant IDs (22--36); zero-window participants stay in attrition CSV",
+  "segment": "N integer film run IDs (1,2,3)",
+  "start_s": "N float64 window start times relative to original recording t=0 before purge",
+  "split": "N unicode strings: train/validation/test mapped exclusively by runs 1/2/3",
+  "row_order": "participant ascending, segment ascending, then original window start ascending",
+  "not_independent": "Windows within participants/film are dependent; 45 recordings and 15 source participants are not N independent people"
+}

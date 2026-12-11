@@ -1,0 +1,9 @@
+{
+  "unchanged": true,
+  "sha256": {
+    "prototype/reference_models.py": "9a702eb75808f840b2f52b7493b5f9eefbebb655465b0e464c9ae9e19ac76cab",
+    "prototype/run_reference.py": "6a335069cf65fa51bff27abf61f4eed0fae66b293b67869367d733b66b92a2e4",
+    "prototype/results/metrics.json": "f148ad993c453d767a017e481417b91f6d8e5032df114a123643e6f0fa6d1116",
+    "prototype/results/test_reconstructions_and_latents.npz": "a3423995d4ba2d0a72ea4153b138c9d49904942767cd179ec6743c392c6f5220"
+  }
+}

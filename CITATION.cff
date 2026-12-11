@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying course report when using this repository."
+title: "Evaluating Linear, Nonlinear, and Temporal Models of Partially Observed Pupil Dynamics"
+type: software
+authors:
+  - family-names: Curry
+    given-names: Mariya
+  - family-names: Wang
+    given-names: Kevin J.
+  - family-names: Biswas
+    given-names: Rohit
+  - family-names: Kokteubay
+    given-names: Raiymbek
+abstract: "Empirical comparison of masked low-rank, probabilistic PCA and variational models for pupil windows, with a companion report on temporal simulation benchmarks."
+keywords:
+  - pupillometry
+  - probabilistic PCA
+  - variational autoencoder
+  - time series
+  - missing data

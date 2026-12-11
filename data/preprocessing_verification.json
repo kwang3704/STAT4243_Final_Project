@@ -1,0 +1,12 @@
+{
+  "selected_files_hash_verified": 45,
+  "audited_recordings": 45,
+  "audited_participants": 15,
+  "candidate_bounds_checked": 2295,
+  "npz_manifest_rows_checked": 775,
+  "mask_and_nan_consistency": "passed",
+  "no_normalization_or_interpolation": "confirmed by configuration and inspected preprocessing implementation",
+  "source_and_output_sha256_consistency": "passed",
+  "split_map": "run1=train,run2=validation,run3=test",
+  "status": "passed"
+}

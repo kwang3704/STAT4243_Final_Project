@@ -1,0 +1,87 @@
+{
+  "experiment": "StudyForrest 45-recording reference experiment, separate from full M1 audit",
+  "selection": "All participant IDs 22--36 and runs 1--3 selected by identifier before quality inspection",
+  "participants": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "split_by_run": {
+    "1": "train",
+    "2": "validation",
+    "3": "test"
+  },
+  "sampling_frequency_hz": 1000,
+  "native_columns": [
+    "x",
+    "y",
+    "pupil_dil",
+    "movieframe_idx"
+  ],
+  "pupil_units": "native recorded arbitrary units; no area/diameter/mm conversion",
+  "boundary_purge_seconds_each_end": 32.0,
+  "purge_order": "Exclude boundaries before artifact masking, filtering, binning, and window selection",
+  "bounds": "Half-open sample intervals [32000,N-32000), relative to each recording's original t=0",
+  "invalid_rule": "Any nonfinite gaze x/y/pupil, or pupil<=0; movie-frame index is not an artifact criterion",
+  "invalid_margin_ms_each_side": 200,
+  "filter": "scipy.signal.butter(4,4,fs=1000,output='sos'); sosfiltfilt separately within each valid interval",
+  "filter_sos": [
+    [
+      2.4136223135161514e-08,
+      4.827244627032303e-08,
+      2.4136223135161514e-08,
+      1.0,
+      -1.9540019616798032,
+      0.9546192513864593
+    ],
+    [
+      1.0,
+      2.0,
+      1.0,
+      1.0,
+      -1.980323859118934,
+      0.9809494641889661
+    ]
+  ],
+  "filter_edge_discard_ms_each_side": 500,
+  "short_valid_interval_rule": "Intervals <=1000 samples have no samples remaining after both 500ms edge removals",
+  "interpolation": "none",
+  "bin_width_samples": 100,
+  "bin_alignment": "Original recording t=0; only full bins wholly inside the purged recording",
+  "bin_eligibility": "All 100 filtered native samples must be available",
+  "bin_summary": "Arithmetic mean of those 100 samples",
+  "window_length_seconds": 16.0,
+  "window_positions": 160,
+  "window_overlap": "none",
+  "window_alignment": "Original recording t=0, multiples of 16 seconds, wholly inside purged bounds",
+  "selection_min_observed_bins": 128,
+  "attrition_thresholds_min_bins": {
+    "80": 128,
+    "90": 144,
+    "95": 152,
+    "100": 160
+  },
+  "normalization": "none; downstream model training must fit transformations only on train",
+  "filter_partition_safety": "Each raw recording is processed independently; no filter spans runs or participants",
+  "interpretation": "Within-film segment transfer among the same participant cohort, not unseen-story or unseen-person evidence",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  },
+  "preprocess_script_sha256": "8e75d24ac1f25b0b78636e45acb0af6e66de9aee0ce3c9b3e33265c4e38b7f6e",
+  "purge_rationale": "Conservative exclusion of segment-edge content; exact repeated-video overlap was not independently measured from source movies"
+}

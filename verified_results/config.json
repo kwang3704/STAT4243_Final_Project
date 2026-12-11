@@ -1,0 +1,175 @@
+{
+  "latent_dimension": 4,
+  "hidden_dimension": 32,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "max_epochs": 120,
+  "patience": 15,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "gradient_clip_norm": 10.0,
+  "early_stop_min_delta_standardized_rmse": 1e-05,
+  "beta": 1.0,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.999,
+  "adam_epsilon": 1e-08,
+  "encoder": "concatenate(values with missing standardized entries set to 0, binary mask); Dense(320,32), tanh, mean4 and bounded logvar4",
+  "decoder": "Dense(4,32), tanh, Dense(32,160) mean; one learned bounded global observation log variance",
+  "architecture_status": "MLP reference prototype; not the planned Conv1D(8,16) model",
+  "observation_noise": "Isotropic Gaussian for both PPCA and VAE. The VAE scalar variance is a deliberate simplification of the previously planned per-position variance.",
+  "latent_logvar_bounds": [
+    -8.0,
+    6.0
+  ],
+  "observation_logvar_bounds": [
+    -10.0,
+    5.0
+  ],
+  "training_objective": "mean over windows of [sum Gaussian NLL over observed coordinates + sum latent KL]; beta=1",
+  "training_weighting": "Uniform shuffled windows; no participant balancing. Observed-coordinate counts weight each window likelihood.",
+  "early_stopping": "Validation participant-macro masked RMSE, deterministic decoder at posterior latent mean, best checkpoint restored",
+  "primary_score": "For each participant, pool squared error across observed positions and windows, take RMSE, then average participants equally.",
+  "reconstruction_convention": "Evaluate observed inputs against reconstructed values at exactly the same observed positions; not forecasting or missing-value accuracy.",
+  "missingness_assumption": "Mask is supplied to the VAE and omitted coordinates are integrated out by PPCA; missingness is assumed ignorable, not jointly modeled.",
+  "scaling": "One mean and one standard deviation, fitted over all observed TRAIN entries only, shared across participants/splits.",
+  "evaluation_scope": "Preassigned film segments; participant sets can differ after quality filtering. No unseen-story or population-generalization claim.",
+  "pca_max_iterations": 100,
+  "pca_tolerance": 1e-07,
+  "pca_solve_ridge": 1e-08,
+  "ppca_max_iterations": 150,
+  "ppca_tolerance": 1e-07,
+  "ppca_minimum_observation_variance": 1e-08,
+  "vae_eval_monte_carlo_samples": 8,
+  "sampling_hz": 10.0,
+  "no_test_tuning": true,
+  "window_duration_seconds": 16.0,
+  "execution_frameworks": {
+    "masked_rank4": "NumPy",
+    "ppca": "NumPy",
+    "vae_mlp": "PyTorch"
+  },
+  "data_sha256": "88bdd9647ba80c782d87f0f43c907af873a732f1ce4fdc765b4752a50a50fa1c",
+  "global_training_mean_raw_pupil_units": 1495.9576946263116,
+  "global_training_standard_deviation_raw_pupil_units": 555.3049773295453,
+  "random_stream": "Original NumPy initialization/shuffle/epsilon stream retained for a controlled framework port; neural forward, autograd, clipping and Adam use PyTorch.",
+  "gradient_clipping_implementation": "torch.nn.utils.clip_grad_norm_, max_norm10, foreach=False; its numerical denominator guard can cause tiny differences from the hand-written reference.",
+  "dtype": "torch.float64",
+  "device": "cpu",
+  "deterministic_algorithms": true,
+  "numpy_results_relabelled": false,
+  "original_numpy_files_untouched": true,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cuda_available": false,
+    "torch_cuda_build": null,
+    "torch_num_threads": 1
+  },
+  "packaged_code_sha256": {
+    "torch_vae.py": "65204a70d5e8e66158c90675ffd1cb7ce4bf277a79b8bb45d4238c30063ba278",
+    "parity_check.py": "dbaffea3d3acd24f5a667e4948b3fd16eb76973f27a071715f812d67cecef5c8",
+    "run_pytorch.py": "45064e9a12290d6b6ce85174b1e1789207d3090b756b3318914bf4f67481f270"
+  },
+  "implementation_provenance": {
+    "notebook_or_other_overrides_supplied": true,
+    "model_class": {
+      "qualified_name": "__main__.TorchMLPVAE",
+      "source_sha256": null,
+      "source_inspectable": false
+    },
+    "fit_function": {
+      "qualified_name": "__main__.fit_torch",
+      "source_sha256": "f2aad1629dcd8df8f380ef4ee76affa1bad1ec3fd169cd46115d6a04376fa3a3",
+      "source_inspectable": true
+    },
+    "note": "The supplied definitions are used directly. If interactive source inspection is unavailable, preserve the executed notebook as the source record."
+  },
+  "unchanged_reference_code_sha256": {
+    "reference_models.py": "9a702eb75808f840b2f52b7493b5f9eefbebb655465b0e464c9ae9e19ac76cab",
+    "run_reference.py": "6a335069cf65fa51bff27abf61f4eed0fae66b293b67869367d733b66b92a2e4"
+  },
+  "split_counts": {
+    "train": {
+      "windows": 229,
+      "participants": 10,
+      "participant_ids": [
+        24,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "segments": [
+        1
+      ],
+      "observed_positions": 32390
+    },
+    "validation": {
+      "windows": 274,
+      "participants": 13,
+      "participant_ids": [
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "segments": [
+        2
+      ],
+      "observed_positions": 39578
+    },
+    "test": {
+      "windows": 272,
+      "participants": 12,
+      "participant_ids": [
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "segments": [
+        3
+      ],
+      "observed_positions": 39883
+    }
+  },
+  "evaluated_people_without_retained_training_windows": {
+    "validation": [
+      22,
+      25,
+      29
+    ],
+    "test": [
+      22,
+      25
+    ]
+  }
+}

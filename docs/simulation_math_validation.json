@@ -1,0 +1,17 @@
+{
+  "mode": "Original AST-extracted NumPy/SciPy functions, Numba decorators removed in memory; Torch components not executed",
+  "kalman_log_likelihood_max_error": 1.3073986337985843e-12,
+  "rts_gap_mean_max_error": 4.141131881851834e-14,
+  "rts_gap_variance_max_error": 3.677613769070831e-16,
+  "hidden_target_invariance": true,
+  "forecast_future_invariance": true,
+  "seed17_data_reproduces_archive": {
+    "x": true,
+    "mask": true,
+    "design": true,
+    "clean": true,
+    "participant": true,
+    "story": true
+  },
+  "gap_lengths_5_10_20_40_valid": true
+}

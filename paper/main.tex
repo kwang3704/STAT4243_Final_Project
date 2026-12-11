@@ -1,0 +1,115 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+ pdftitle={Evaluating Linear, Nonlinear, and Temporal Models of Partially Observed Pupil Dynamics},
+ pdfauthor={Mariya Curry, Kevin J. Wang, Rohit Biswas, Raiymbek Kokteubay}}
+\urlstyle{same}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Evaluating Linear, Nonlinear, and Temporal Models\newline of Partially Observed Pupil Dynamics}
+\author{Mariya Curry \qquad Kevin J. Wang\\
+\textbf{Rohit Biswas \qquad Raiymbek Kokteubay}\\
+Columbia University\\
+STAT GU4243: Projects in Data Science\\
+Final Project Report, December 2026}
+
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Continuous pupil recordings require models that compress trajectories, recover missing observations, and preserve temporal structure. We evaluate these distinct objectives through two studies. An empirical StudyForrest benchmark compares four-dimensional linear models and variational autoencoders (VAEs) using 775 quality-controlled windows, explicit validity masks, and a fixed film-segment split. Probabilistic PCA achieves participant-macro reconstruction RMSE 105.103 in recorded pupil units, versus 146.089 averaged over three compact VAE fits. Full prior samples from both families have substantially weaker adjacent-bin correlations than the observations. A separate simulation compares nine procedures on identical concealed intervals. An input-driven state-space model achieves standardized gap RMSE 0.1683, versus 0.2217 for interpolation and 0.2431 for probabilistic PCA. A validation-selected nonlinear residual correction adds no established improvement. Despite better sequential predictive density, nominal 90\% state-space intervals cover 96.4\%, failing calibration. Our contribution is an auditable evaluation of existing methods that separates representation quality, missing-data recovery, temporal fidelity, and uncertainty. The results favor simple empirical baselines and temporal structure in the tested simulation, while limiting claims about nonlinear benefit and generalization.
+\end{abstract}
+
+\section{Introduction}
+Pupil recordings are densely sampled yet partially observed. A useful representation must handle invalid measurements and participant differences while preserving temporal shape. A window mean discards that shape; conversely, a flexible neural model can reconstruct a window without generating plausible new trajectories. The relevant question is what each model can reliably do with measurements it has and has not seen.
+
+We ask: \textbf{What do nonlinear representations and explicit temporal dynamics each contribute to modeling partially observed pupil time series?} The empirical study compares masked low-rank reconstruction, probabilistic PCA (PPCA), and a compact VAE on public naturalistic movie-viewing data. It evaluates reconstruction of unseen windows using their observed entries, then separately examines prior samples. The simulation evaluates genuinely concealed intervals, sequential prediction, and a temporal-plus-neural procedure whose nonlinear correction can be rejected by validation. Their numerical errors have different units and are not pooled.
+
+Linear models already describe pupil responses effectively \citep{blini2024,castellotti2025}, so nonlinear improvement must be demonstrated. Within-window covariance and explicit temporal transitions are also distinct choices. Finally, point accuracy, generative fidelity, and calibration can disagree. These considerations motivate four contributions: (i) fixed partitions, masks, and training-only scaling across empirical baselines; (ii) separate posterior reconstruction and full prior-generation checks; (iii) a zero-correction ablation testing the incremental value of a residual VAE; and (iv) predictive-density evaluation alongside interval coverage. The contribution is a controlled comparison of existing models, not a new model family. No behavioral target or physiological interpretation of latent coordinates is tested.
+
+\input{sections/related}
+
+\section{Tasks and evaluation architecture}\label{sec:tasks}
+Let $x_{pit}$ denote a pupil measurement for participant $p$, window $i$, and time bin $t$, and let $m_{pit}$ indicate native validity. A separate artificial mask $g_{pit}\leq m_{pit}$ identifies measured values concealed for evaluation. The visible mask is $o=m(1-g)$. Keeping these masks separate prevents a model from receiving its own evaluation targets and avoids scoring positions whose true values are unavailable.
+
+\begin{table}[t]
+\centering\small
+\caption{Distinct evaluation tasks. A held-out window does not automatically imply that the scored entries were hidden from its encoder.}\label{tab:tasks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}YY@{}}
+\toprule
+Task & Available pupil values & Evaluated quantity\\
+\midrule
+Observed-input reconstruction & All native observed entries of a held-out window & Error on those same entries; empirical study\\
+Concealed-gap recovery & Native observed entries outside an artificial gap, including both flanks & Error only on concealed values; simulation\\
+One-step prediction & Measurements strictly before the target time & Predictive log density and coverage; simulated SSMs\\
+Prior generation & No target-window pupil values; known inputs for input-driven SSM & Distributional and temporal summaries of full noisy samples\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We use participant-macro RMSE to avoid letting participants with more retained measurements dominate the score. If $T_{pi}$ denotes the task-specific evaluation positions,
+\begin{equation}
+R=\frac{1}{P}\sum_{p=1}^{P}\sqrt{\frac{\sum_i\sum_{t\in T_{pi}}(x_{pit}-\widehat x_{pit})^2}{\sum_i|T_{pi}|}}.
+\label{eq:rmse}
+\end{equation}
+For the empirical task, $T_{pi}$ is the native observed set; for gap recovery it is the artificial target set. Neither aggregation makes windows independent participants. The simulation additionally averages over gap lengths and independently generated datasets. Architecture, inference, observation noise, and access to known stimulus inputs are reported separately because an equal latent dimension does not equalize these factors.
+
+\input{sections/empirical}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/empirical_diagnostics.pdf}
+\caption{Empirical StudyForrest diagnostics from the saved execution. Left: test participant-macro reconstruction errors; dots are the three VAE optimizer seeds, not participant uncertainty. Right: mean adjacent-bin correlation in observed windows, prior decoder means, and full prior observations including noise. VAE bars average seeds. Smooth mean functions do not imply temporally faithful generated observations.}\label{fig:empirical}
+\end{figure}
+
+\input{sections/simulation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gap_recovery.pdf}
+\caption{Synthetic hidden-gap recovery, redrawn from the submitted common-benchmark results. All methods use identical concealed targets. SSM0 uses no stimulus covariates; SSM-ST and the hybrid also receive known sustained and transient inputs. Their nearly identical curves provide no established incremental benefit from nonlinear correction. Values are means, without pointwise uncertainty intervals.}\label{fig:gaps}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+\paragraph{Linear representations remain substantive baselines.}
+The empirical results do not support a reconstruction advantage for the tested compact VAE. That is a useful outcome, not a failed comparison. Masked rank-four reconstruction and PPCA provide lower error with transparent assumptions. However, three seeds and a capped optimization budget do not characterize the best achievable VAE performance. PPCA also reaches its iteration limit. Differences in fitted capacity, latent regularization, inference, and observation noise preclude attributing the result to nonlinearity alone.
+
+\paragraph{Generation exposes a different failure mode.}
+Figure~\ref{fig:empirical} explains why a visually smooth decoder trajectory is insufficient evidence of a successful generative model. Both probabilistic models add independent Gaussian residual noise, and their complete samples are much rougher than the processed observations. PPCA approximately matches average within-window amplitude while failing the adjacent-bin correlation check. Its good reconstruction score therefore coexists with an imperfect observation model. The comparison also depends on preprocessing: the real observations have been low-pass filtered, whereas fitted full samples receive independent noise. Matching the modeled signal to the observation and preprocessing process is part of the modeling problem.
+
+\paragraph{Temporal structure helps the simulated recovery task.}
+SSM0 improves on interpolation and window representations without access to stimulus features. SSM-ST improves further, but it combines temporal modeling with information that the window models do not receive. Thus, the result supports this complete procedure under the simulator; it is not a clean architecture-only superiority claim. More decisively, comparing SSM-ST with its residual extension isolates whether the added stage helps under the existing protocol. The near-zero difference and frequent selection of $\lambda=0$ provide no evidence that the residual VAE is needed. The appropriate working estimator in this setting is the simpler temporal component.
+
+\paragraph{Predictive density does not establish calibration.}
+A predictive distribution can assign higher average density to observed values while its intervals cover too often. SSM-ST meets the simulation's density-improvement criterion but fails its nominal-coverage criterion. The generation summaries likewise improve only some aspects of fidelity. We therefore reject a single-metric definition of overall success. Appendix~\ref{app:criteria} records each criterion and its outcome, including the negative results.
+
+\paragraph{Limits of the evidence.}
+The empirical benchmark has 13 retained participants and only one film; dense sampling does not enlarge the number of independent people or stories. Quality filtering retains 775 of 2,295 candidate windows and can select unusually clean periods. Invalidity may depend on gaze or behavior, whereas likelihood masking treats missingness as ignorable. Native missing values cannot validate imputation. The simulation places missingness independently and selects artificial targets from clean intervals, so its recovery scores need not transfer to blink-adjacent artifacts. The fitted temporal model is also structurally close to several elements of the generator despite deliberate misspecification. Three simulator datasets and four test participants per dataset provide limited precision, and exploratory comparisons have no multiplicity correction. No common real-data hidden-gap experiment across all model families has been completed.
+
+Most importantly, neither a held-out film segment nor an independently generated recording index demonstrates transfer to a new real story. That feedback-driven objective remains an open evaluation requirement. A useful next experiment would apply all methods to identical artificial gaps in untouched recordings, conceal targets before any preprocessing that could propagate their values into visible samples, add matched visual/event covariates to both linear and neural alternatives, and reserve an entirely different stimulus for final evaluation. Robust or temporally correlated observation noise, jointly refitted SSM covariance, and a larger convergence-controlled search should precede any stronger claim about neural capacity or calibrated uncertainty.
+
+\section{Team integration and reproducibility}\label{sec:team}
+The final method combines three distinct Milestone~2 contributions. Mariya Curry's empirical benchmark supplies validity masks, coverage filtering, training-only scaling, participant-macro evaluation, and masked low-rank/PPCA/MLP baselines. Kevin J.~Wang's convolutional approach supplies the CNN baseline, residual network, seed reporting, and amplitude/slope/autocorrelation diagnostics. Rohit Biswas's temporal approach supplies the input-driven state-space formulation, sustained/transient separation, Kalman filtering and smoothing, concealed-gap evaluation, predictive density, and calibration checks. The common simulation implements adaptations of these proposals; it does not reproduce the partners' original experiments or imply that their different numerical results are directly comparable.
+
+Both experiments include source code, data, fitted parameters, and saved results. Empirical test scores were checked against saved predictions and source windows; simulation aggregates and bootstrap intervals were recomputed from participant-level records. The original simulation archive passed its checksum audit. These checks support traceability without implying a fresh training run. The repository also provides editable tables, figure scripts, and independent verification commands. Appendix~\ref{app:repro} documents computational provenance and verification limits. Appendix~\ref{app:feedback} records revisions responding to the course feedback, including the still-unmet real-story holdout.
+
+\section{Conclusion}
+The project distinguishes what a pupil model reconstructs, recovers, generates, and predicts. Linear models outperform the tested compact VAE on empirical observed-input reconstruction, while complete prior samples reveal temporal mismatch that reconstruction alone misses. In a separate simulation, explicit temporal modeling improves concealed-gap recovery, but nonlinear residual correction adds no established benefit and predictive intervals remain overconservative. The contribution is an auditable comparison with informative negative results and clear boundaries on generalization.
+
+\clearpage
+\begingroup
+\small
+\setlength{\bibsep}{4pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}
