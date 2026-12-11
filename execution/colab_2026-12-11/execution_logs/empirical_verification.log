@@ -1,0 +1,7 @@
+masked_rank4: test participant-macro RMSE = 105.480978
+ppca: test participant-macro RMSE = 105.102604
+vae_mlp_seed17: test participant-macro RMSE = 142.600675
+vae_mlp_seed29: test participant-macro RMSE = 141.610684
+vae_mlp_seed43: test participant-macro RMSE = 154.054527
+Passed: 775 windows; all five test reconstruction scores agree with archived metrics.
+/content/pupil_project_910znmdr/pupil-dynamics-course-project/generated/validation.json
