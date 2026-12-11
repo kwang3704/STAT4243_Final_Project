@@ -1,7 +1,7 @@
 # Modeling Partially Observed Pupil Dynamics
 
 **Evaluating Linear, Nonlinear, and Temporal Models of Partially Observed Pupil Dynamics**  
-Mariya Curry · Kevin J. Wang · Rohit Biswas · Raiymbek Kokteubay  
+[**Mariya Curry**](https://github.com/ayfaar2009) · [**Kevin J. Wang**](https://github.com/kwang3704) · Rohit Biswas · Raiymbek Kokteubay  
 Columbia University — STAT GU4243 — Final Project, December 2026
 
 [Read the final report](paper/final_report.pdf) · [Methods and reproducibility](docs/REPRODUCIBILITY.md) · [Data documentation](docs/DATA.md) · [Team contributions](docs/CONTRIBUTIONS.md)
