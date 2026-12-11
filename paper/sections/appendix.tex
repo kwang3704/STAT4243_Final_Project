@@ -71,18 +71,25 @@ Make prior work explicit & Related work distinguishes temporal PCA, earlier PCA-
 Use transparent linear baselines & Masked rank-four reconstruction and PPCA share empirical windows, masks, scaling, and latent dimension with the compact VAE; remaining capacity/objective differences are stated.\\
 Align evaluation with the claim & Reconstruction, gap recovery, forecasting, and generation have different conditioning sets and targets (Table~\ref{tab:tasks}). Small participant counts are not replaced by window counts.\\
 Test whole-story generalization & Not completed on independent real stories. The empirical split is by segments of one film; synthetic recording-index holdouts are explicitly narrower. The Discussion states the required next evaluation.\\
-Integrate team approaches & Section~\ref{sec:team} identifies all three members' methodological contributions and distinguishes common adaptations from original partner executions.\\
+Integrate team approaches & Section~\ref{sec:team} identifies the three Milestone~2 methodological proposals and distinguishes common adaptations from original partner executions.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \clearpage
 \section{Computational provenance and reproducibility}\label{app:repro}
+\paragraph{Code availability.}
+Source code, data, fitted models, saved results, figure scripts, and verification commands are available at \url{https://github.com/kwang3704/STAT4243_Final_Project}.
+The \href{https://colab.research.google.com/drive/11BVs1HpJ2Gtsesdeq2gIGo_6k3j4rVm2?usp=sharing}{executed Google Colab notebook} and its exported records accompany the report.
+
 The empirical run identifier is \texttt{pytorch\_20261111T003423Z\_83c637}. The retained NumPy linear fits, immutable split/scaling arrays, saved VAE weights, participant-level errors, learning histories, and prior-sample arrays permit checking reported aggregates without fitting new parameters. Restored VAE checkpoints are epoch 119 under one-based numbering; all three runs reached the 120-epoch cap. The NumPy--PyTorch parity check uses controlled random draws and is an implementation check, not an independent statistical replication. Checksum verification establishes file identity, not scientific validity.
 
 The Milestone~3 simulation implementation is included with its three datasets, fitted state-space and linear models, neural checkpoints, training histories, participant-level scores, executed notebook, and environment record. All 89 files listed in the supplied archive's original checksum manifest matched before packaging. An independent verifier reproduces aggregate gap scores, predictive-density summaries, and paired bootstrap intervals from the archived records. The report's figures use the saved empirical summaries and the verified simulation table. These are checks of saved executions, not fresh training estimates.
 
-Live mathematical checks of the original NumPy/SciPy simulation functions verified Gaussian filtering and smoothing against dense conditioning, hidden-target and future-observation invariance, artificial-gap rules, and exact regeneration of the seed-17 synthetic arrays. Numba decorators were disabled for these checks. PyTorch and Numba were absent from the packaging environment, so full neural gradient checks, framework parity, and end-to-end training were not rerun. Original full-check outputs are retained separately. The root checksum manifest records the distributed files after documented portability edits; the original simulation manifest records the supplied archive.
+Live mathematical checks of the original NumPy/SciPy simulation functions verified Gaussian filtering and smoothing against dense conditioning, hidden-target and future-observation invariance, artificial-gap rules, and exact regeneration of the seed-17 synthetic arrays. Numba decorators were disabled for these checks. During those earlier packaging checks, PyTorch and Numba were absent; full neural gradient checks, framework parity, and end-to-end training were not rerun. Original full-check outputs are retained separately. The root checksum manifest records the distributed files after documented portability edits; the original simulation manifest records the supplied archive.
+
+\paragraph{Final Colab verification.}
+The receipt records a successful Google Colab run on 11 December 2026, 14:06:54--14:08:30 UTC. All ten code cells have execution counts without saved errors; all six logged commands returned zero. Integrity checks covered 181 files before and after the run. Saved empirical errors and simulation summaries were verified; neither experiment was retrained. The receipt identifies the earlier four-author package and PDF by SHA-256. This subsequent report updates links, credits, and verification documentation without changing results. The distribution preserves received execution records and provenance. Kevin maintained GitHub, Rohit compiled Overleaf, and Mariya integrated the report.
 
 \paragraph{Reproduction order.}
 Verify immutable data and split manifests; reproduce preprocessing and retention counts; check training-only scaling; fit each baseline using the stated partition and seeds; infer latent values only from permitted observations; aggregate errors first within participant; generate complete prior observations with noise; then evaluate the common simulation using shared gap masks. Report the predictive distribution before updating a filter with its target. Retain $\lambda=0$ in residual selection and evaluate intervals independently of point error.

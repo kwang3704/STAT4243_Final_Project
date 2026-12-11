@@ -1,0 +1,15 @@
+{
+  "revision_date": "2026-12-11",
+  "source_repository": "https://github.com/kwang3704/STAT4243_Final_Project",
+  "source_repository_tree_sha": "cd60276db85fee825285216bd0b080a28ef7fa11",
+  "executed_notebook_sha256": "c64f8b7fabad7a52ffe66ee3db45772b68ce1b19d166ac41898e4709b505f066",
+  "received_execution_results_zip_sha256": "f391677242acc78420c8e6c8d26d6ddc6a1ffd56fdac66fa93f398acdd5aa8d9",
+  "notebook_printed_results_zip_sha256": "9fbef88ee223534cfa56e331c0b2def38f8efc5cabbc75854aaad68ec5c3e1f7",
+  "received_colab_execution_receipt_sha256": "ecc5c0f42c618a7b2453087c17c0c422ff748577fb4cc1a9b9902a3be8f30f3f",
+  "colab_verified_repository_archive_sha256": "3df06f7ffe5e60502f56989b8188c33c4d011bbfa3e2bd01d796e346736d6299",
+  "colab_verified_prior_report_sha256": "e5f93f96e45f5d3541ba85a6c7b286953077e36e05c93078857c5edaf85bbc3f",
+  "verification_scope": "Saved empirical predictions and source data; archived simulation participant-level aggregates and bootstrap intervals; no empirical or simulation retraining.",
+  "export_note": "The received results ZIP hash differs from the hash printed in the saved notebook. Both received originals are retained unchanged. Figures match byte-for-byte, and the receipt and command log agree. The cause of the outer archive mismatch is not established; these files are not claimed to be a byte-identical single export.",
+  "revision_scope": "Links, contributor credits, verification documentation, README paths and distribution checksums. No model code, data, fitted parameters or scientific results changed.",
+  "final_submission_report_sha256": "5c06c0c6fc640617361645b564c0ca2ae8f206713d747f8a6fea20901454a05b"
+}

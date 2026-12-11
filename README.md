@@ -4,7 +4,7 @@
 [**Mariya Curry**](https://github.com/ayfaar2009) · [**Kevin J. Wang**](https://github.com/kwang3704) · Rohit Biswas · Raiymbek Kokteubay  
 Columbia University — STAT GU4243 — Final Project, December 2026
 
-[Read the final report](paper/final_report.pdf) · [Methods and reproducibility](docs/REPRODUCIBILITY.md) · [Data documentation](docs/DATA.md) · [Team contributions](docs/CONTRIBUTIONS.md)
+[Read the final report](paper/STAT4243_FinalReport.pdf) · [Executed Colab notebook](https://colab.research.google.com/drive/11BVs1HpJ2Gtsesdeq2gIGo_6k3j4rVm2?usp=sharing) · [Methods and reproducibility](docs/REPRODUCIBILITY.md) · [Data documentation](docs/DATA.md) · [Team contributions](docs/CONTRIBUTIONS.md)
 
 ## Research question
 
@@ -30,6 +30,17 @@ Scores are in recorded arbitrary pupil units. The observed entries supplied to t
 In the separate simulation reported in Milestone 3, the input-driven state-space model achieved standardized gap RMSE 0.1683, compared with 0.2217 for interpolation and 0.2431 for PPCA. A validation-selected residual VAE added no established improvement. Nominal 90% predictive intervals covered 96.4%, failing the declared calibration criterion. These numbers are in simulation units and are not pooled with empirical scores.
 
 **Availability:** both experiments include source code, data, fitted model parameters, and saved results. The complete Milestone 3 implementation is in [`simulation/`](simulation/README.md), including three synthetic datasets, CNN/MLP/residual-VAE checkpoints, state-space fits, participant-level scores, and an executed notebook. Independent checks reproduce the saved simulation aggregates and bootstrap intervals. Full neural training was not repeated during repository preparation.
+
+## Notebooks and completed verification
+
+Both notebooks are retained because they serve different purposes.
+
+| Notebook | Purpose and execution behavior |
+| --- | --- |
+| [`Pupil_Dynamics_Final_Project.ipynb`](notebooks/Pupil_Dynamics_Final_Project.ipynb) | Frozen executed verification notebook supplied by Raiymbek. On December 11, 2026, its saved empirical and simulation checks passed in Google Colab; neither experiment was retrained. |
+| [`empirical_comparison.ipynb`](notebooks/empirical_comparison.ipynb) | Interactive empirical implementation. Running all cells fits new baseline and VAE models; it is not the final saved-results verification record. |
+
+The [execution record](execution/colab_2026-12-11/RUN_SUMMARY.md), [receipt](execution/colab_2026-12-11/execution_receipt.json), and [command record](execution/colab_2026-12-11/command_log.json) preserve that Colab run. The frozen notebook expects the original support archive and checks its recorded hash. Later report, link, and documentation updates do not change the historical receipt or establish that the revised package ran in that session. To verify the current checkout, use the commands below rather than supplying a different archive to the frozen notebook.
 
 ## Quick verification
 
@@ -82,7 +93,8 @@ Run the commands in order: the first experiment produces the data and fits neede
 | `implementation/` | PyTorch VAE, experiment runner, NumPy/PyTorch parity check |
 | `prototype/` | NumPy reference models, mathematical checks, preprocessing and reference outputs |
 | `verified_results/` | Archived empirical results, five model parameter exports, three PyTorch checkpoints, histories and diagnostics |
-| `notebooks/` | Interactive empirical implementation and evaluation |
+| `notebooks/` | Frozen executed final verification notebook and separate empirical fitting notebook |
+| `execution/colab_2026-12-11/` | Colab execution receipt, command record, verification outputs, environment record and figures |
 | `simulation/` | Milestone 3 source, executed notebook, synthetic datasets, fitted models, histories, participant scores and original milestone source |
 | `scripts/` | Integrity verification, independent empirical/simulation result verification and table export |
 | `docs/` | Data and reproducibility details, contributions, acknowledgments and validation record |
@@ -103,11 +115,11 @@ cd paper
 latexmk -pdf main.tex
 ```
 
-`tectonic main.tex` is an alternative. The `paper/` folder can also be imported into Overleaf with `main.tex` as the main document. Figure generation uses saved empirical summaries and the simulation table checked against participant-level results; it does not retrain either experiment. The submitted version is `paper/final_report.pdf`; local compilation writes `paper/main.pdf`.
+`tectonic main.tex` is an alternative. The `paper/` folder can also be imported into Overleaf with `main.tex` as the main document. Figure generation uses saved empirical summaries and the simulation table checked against participant-level results; it does not retrain either experiment. The submitted version is `paper/STAT4243_FinalReport.pdf`; local compilation writes `paper/main.pdf`.
 
 ## Reproducibility and scope
 
-The packaged empirical and simulation results are saved executions used in the report. Repository preparation verified data integrity and recomputed reported aggregates, including the simulation's paired bootstrap intervals. Mathematical checks covered the empirical reference implementation and the simulation's Gaussian filtering/smoothing identities, target masking, and synthetic data generation. Full training and raw-source preprocessing were not repeated. PyTorch and Numba were absent from the packaging environment; the archived full simulation checks and framework-parity checks are preserved, and the live checks' narrower scope is documented.
+The packaged empirical and simulation results are saved executions used in the report. Repository preparation verified data integrity and recomputed reported aggregates, including the simulation's paired bootstrap intervals. Mathematical checks covered the empirical reference implementation and the simulation's Gaussian filtering/smoothing identities, target masking, and synthetic data generation. Full training and raw-source preprocessing were not repeated. PyTorch and Numba were absent during the earlier packaging checks; this describes that historical environment, not the December 11 Colab session. The archived full simulation checks and framework-parity checks are preserved, and each verification stage's narrower scope is documented. The December 11 Colab session passed saved-results verification with both retraining options disabled.
 
 Dependency files specify compatible ranges. Original recorded environments are retained in `verified_results/config.json` and `simulation/environment.json`, with the simulation's original pins in `simulation/requirements-recorded.txt`. Different numerical libraries and hardware can change floating-point results. Model checkpoints support inference and do not contain optimizer state for exact training continuation.
 

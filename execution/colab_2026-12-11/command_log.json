@@ -1,0 +1,66 @@
+[
+  {
+    "label": "install_verification",
+    "arguments": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "install",
+      "-r",
+      "/content/pupil_project_910znmdr/pupil-dynamics-course-project/requirements-figures.txt"
+    ],
+    "returncode": 0,
+    "seconds": 2.327,
+    "log": "execution_logs/install_verification.log"
+  },
+  {
+    "label": "integrity_before",
+    "arguments": [
+      "/usr/bin/python3",
+      "scripts/check_integrity.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.218,
+    "log": "execution_logs/integrity_before.log"
+  },
+  {
+    "label": "empirical_verification",
+    "arguments": [
+      "/usr/bin/python3",
+      "scripts/verify_results.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.368,
+    "log": "execution_logs/empirical_verification.log"
+  },
+  {
+    "label": "simulation_verification",
+    "arguments": [
+      "/usr/bin/python3",
+      "scripts/verify_simulation_results.py"
+    ],
+    "returncode": 0,
+    "seconds": 19.449,
+    "log": "execution_logs/simulation_verification.log"
+  },
+  {
+    "label": "empirical_export",
+    "arguments": [
+      "/usr/bin/python3",
+      "scripts/export_results.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.371,
+    "log": "execution_logs/empirical_export.log"
+  },
+  {
+    "label": "integrity_after",
+    "arguments": [
+      "/usr/bin/python3",
+      "scripts/check_integrity.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.476,
+    "log": "execution_logs/integrity_after.log"
+  }
+]
