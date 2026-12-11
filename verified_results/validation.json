@@ -1,0 +1,534 @@
+{
+  "status": "passed",
+  "scope": "Saved data, partition/scaling records, and observed-input test reconstruction scores; no retraining or simulation validation.",
+  "data_sha256": "88bdd9647ba80c782d87f0f43c907af873a732f1ce4fdc765b4752a50a50fa1c",
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 1e-08,
+  "splits": {
+    "train": {
+      "windows": 229,
+      "participants": 10,
+      "observed_positions": 32390,
+      "participant_ids": [
+        24,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "movie_run": 1
+    },
+    "validation": {
+      "windows": 274,
+      "participants": 13,
+      "observed_positions": 39578,
+      "participant_ids": [
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "movie_run": 2
+    },
+    "test": {
+      "windows": 272,
+      "participants": 12,
+      "observed_positions": 39883,
+      "participant_ids": [
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "movie_run": 3
+    }
+  },
+  "training_mean": 1495.9576946263116,
+  "training_sd": 555.3049773295453,
+  "models": {
+    "masked_rank4": {
+      "test_rmse": 105.48097828568639,
+      "reported_test_rmse": 105.48097828568639,
+      "absolute_difference": 0.0,
+      "pooled_test_rmse": 107.41879716730529,
+      "per_participant": [
+        {
+          "participant": 22,
+          "windows": 1,
+          "observed_positions": 134,
+          "rmse": 125.80165298352756,
+          "mae": 97.43802372060279
+        },
+        {
+          "participant": 24,
+          "windows": 13,
+          "observed_positions": 1862,
+          "rmse": 93.58272770761401,
+          "mae": 69.24144998193245
+        },
+        {
+          "participant": 25,
+          "windows": 17,
+          "observed_positions": 2395,
+          "rmse": 146.56451001931367,
+          "mae": 109.9587943697365
+        },
+        {
+          "participant": 26,
+          "windows": 27,
+          "observed_positions": 3760,
+          "rmse": 95.69756428378999,
+          "mae": 75.67252378710464
+        },
+        {
+          "participant": 27,
+          "windows": 3,
+          "observed_positions": 400,
+          "rmse": 150.6013904334371,
+          "mae": 114.65247386050278
+        },
+        {
+          "participant": 28,
+          "windows": 46,
+          "observed_positions": 6863,
+          "rmse": 143.51262069958972,
+          "mae": 105.83251013141728
+        },
+        {
+          "participant": 30,
+          "windows": 25,
+          "observed_positions": 3613,
+          "rmse": 57.75636501509731,
+          "mae": 45.73824740135589
+        },
+        {
+          "participant": 32,
+          "windows": 35,
+          "observed_positions": 5044,
+          "rmse": 143.6314251808144,
+          "mae": 110.01267962027237
+        },
+        {
+          "participant": 33,
+          "windows": 46,
+          "observed_positions": 7092,
+          "rmse": 62.61140577491414,
+          "mae": 47.46132990644642
+        },
+        {
+          "participant": 34,
+          "windows": 12,
+          "observed_positions": 1743,
+          "rmse": 57.76575699776622,
+          "mae": 44.73933052288421
+        },
+        {
+          "participant": 35,
+          "windows": 9,
+          "observed_positions": 1247,
+          "rmse": 101.80016992852586,
+          "mae": 78.37528039439654
+        },
+        {
+          "participant": 36,
+          "windows": 38,
+          "observed_positions": 5730,
+          "rmse": 86.4461504038469,
+          "mae": 63.44323037965279
+        }
+      ]
+    },
+    "ppca": {
+      "test_rmse": 105.10260424428861,
+      "reported_test_rmse": 105.1026042442886,
+      "absolute_difference": 1.4210854715202004e-14,
+      "pooled_test_rmse": 107.15574713384564,
+      "per_participant": [
+        {
+          "participant": 22,
+          "windows": 1,
+          "observed_positions": 134,
+          "rmse": 124.13684737924069,
+          "mae": 96.30315992207545
+        },
+        {
+          "participant": 24,
+          "windows": 13,
+          "observed_positions": 1862,
+          "rmse": 93.06589295299582,
+          "mae": 68.32206619746218
+        },
+        {
+          "participant": 25,
+          "windows": 17,
+          "observed_positions": 2395,
+          "rmse": 146.95970417710282,
+          "mae": 110.30736104390544
+        },
+        {
+          "participant": 26,
+          "windows": 27,
+          "observed_positions": 3760,
+          "rmse": 95.96328316152709,
+          "mae": 76.21077183104792
+        },
+        {
+          "participant": 27,
+          "windows": 3,
+          "observed_positions": 400,
+          "rmse": 151.9706804038694,
+          "mae": 115.78866193329533
+        },
+        {
+          "participant": 28,
+          "windows": 46,
+          "observed_positions": 6863,
+          "rmse": 143.5363471715184,
+          "mae": 105.84156544334608
+        },
+        {
+          "participant": 30,
+          "windows": 25,
+          "observed_positions": 3613,
+          "rmse": 56.79091252639368,
+          "mae": 44.95918453364884
+        },
+        {
+          "participant": 32,
+          "windows": 35,
+          "observed_positions": 5044,
+          "rmse": 143.48926621797477,
+          "mae": 109.90216611641807
+        },
+        {
+          "participant": 33,
+          "windows": 46,
+          "observed_positions": 7092,
+          "rmse": 61.73658134270167,
+          "mae": 46.70476042753317
+        },
+        {
+          "participant": 34,
+          "windows": 12,
+          "observed_positions": 1743,
+          "rmse": 57.104911965725314,
+          "mae": 43.83981010474234
+        },
+        {
+          "participant": 35,
+          "windows": 9,
+          "observed_positions": 1247,
+          "rmse": 101.04267861228804,
+          "mae": 77.75900701916699
+        },
+        {
+          "participant": 36,
+          "windows": 38,
+          "observed_positions": 5730,
+          "rmse": 85.43414502012553,
+          "mae": 62.525715343989475
+        }
+      ]
+    },
+    "vae_mlp_seed17": {
+      "test_rmse": 142.60067483958764,
+      "reported_test_rmse": 142.60067483958764,
+      "absolute_difference": 0.0,
+      "pooled_test_rmse": 147.74779762915628,
+      "per_participant": [
+        {
+          "participant": 22,
+          "windows": 1,
+          "observed_positions": 134,
+          "rmse": 154.09403341676978,
+          "mae": 122.44197148202183
+        },
+        {
+          "participant": 24,
+          "windows": 13,
+          "observed_positions": 1862,
+          "rmse": 138.95978492455646,
+          "mae": 105.77272380866377
+        },
+        {
+          "participant": 25,
+          "windows": 17,
+          "observed_positions": 2395,
+          "rmse": 191.09863542900706,
+          "mae": 143.57863372167355
+        },
+        {
+          "participant": 26,
+          "windows": 27,
+          "observed_positions": 3760,
+          "rmse": 120.89922027985335,
+          "mae": 95.46386512441867
+        },
+        {
+          "participant": 27,
+          "windows": 3,
+          "observed_positions": 400,
+          "rmse": 188.59503708408369,
+          "mae": 153.47263968772245
+        },
+        {
+          "participant": 28,
+          "windows": 46,
+          "observed_positions": 6863,
+          "rmse": 195.96391189142503,
+          "mae": 148.5925742704662
+        },
+        {
+          "participant": 30,
+          "windows": 25,
+          "observed_positions": 3613,
+          "rmse": 96.7374202610912,
+          "mae": 78.0390592374016
+        },
+        {
+          "participant": 32,
+          "windows": 35,
+          "observed_positions": 5044,
+          "rmse": 203.3425833757231,
+          "mae": 159.68730293831808
+        },
+        {
+          "participant": 33,
+          "windows": 46,
+          "observed_positions": 7092,
+          "rmse": 92.02930426393259,
+          "mae": 70.55690224698759
+        },
+        {
+          "participant": 34,
+          "windows": 12,
+          "observed_positions": 1743,
+          "rmse": 88.15123212827501,
+          "mae": 72.88434165930401
+        },
+        {
+          "participant": 35,
+          "windows": 9,
+          "observed_positions": 1247,
+          "rmse": 126.71414584963391,
+          "mae": 102.36949651107362
+        },
+        {
+          "participant": 36,
+          "windows": 38,
+          "observed_positions": 5730,
+          "rmse": 114.62278917070027,
+          "mae": 88.2331237963173
+        }
+      ]
+    },
+    "vae_mlp_seed29": {
+      "test_rmse": 141.61068404237966,
+      "reported_test_rmse": 141.61068404237963,
+      "absolute_difference": 2.842170943040401e-14,
+      "pooled_test_rmse": 143.61174423467457,
+      "per_participant": [
+        {
+          "participant": 22,
+          "windows": 1,
+          "observed_positions": 134,
+          "rmse": 178.51243698345698,
+          "mae": 142.39485001722386
+        },
+        {
+          "participant": 24,
+          "windows": 13,
+          "observed_positions": 1862,
+          "rmse": 138.35822045675957,
+          "mae": 106.19310439450369
+        },
+        {
+          "participant": 25,
+          "windows": 17,
+          "observed_positions": 2395,
+          "rmse": 188.99327315665667,
+          "mae": 140.23170841099892
+        },
+        {
+          "participant": 26,
+          "windows": 27,
+          "observed_positions": 3760,
+          "rmse": 123.11240447480179,
+          "mae": 98.99795341158328
+        },
+        {
+          "participant": 27,
+          "windows": 3,
+          "observed_positions": 400,
+          "rmse": 186.0196434496984,
+          "mae": 153.14141273272236
+        },
+        {
+          "participant": 28,
+          "windows": 46,
+          "observed_positions": 6863,
+          "rmse": 189.85949120969815,
+          "mae": 145.20483776100735
+        },
+        {
+          "participant": 30,
+          "windows": 25,
+          "observed_positions": 3613,
+          "rmse": 90.33066503510362,
+          "mae": 70.64544485637589
+        },
+        {
+          "participant": 32,
+          "windows": 35,
+          "observed_positions": 5044,
+          "rmse": 197.7152597204485,
+          "mae": 155.3073070259043
+        },
+        {
+          "participant": 33,
+          "windows": 46,
+          "observed_positions": 7092,
+          "rmse": 85.25936302789873,
+          "mae": 66.18389488436915
+        },
+        {
+          "participant": 34,
+          "windows": 12,
+          "observed_positions": 1743,
+          "rmse": 80.633653660199,
+          "mae": 63.45122451211013
+        },
+        {
+          "participant": 35,
+          "windows": 9,
+          "observed_positions": 1247,
+          "rmse": 131.87527649155177,
+          "mae": 109.59456174539427
+        },
+        {
+          "participant": 36,
+          "windows": 38,
+          "observed_positions": 5730,
+          "rmse": 108.6585208422826,
+          "mae": 81.84478162015458
+        }
+      ]
+    },
+    "vae_mlp_seed43": {
+      "test_rmse": 154.05452742978642,
+      "reported_test_rmse": 154.05452742978642,
+      "absolute_difference": 0.0,
+      "pooled_test_rmse": 151.5106249890395,
+      "per_participant": [
+        {
+          "participant": 22,
+          "windows": 1,
+          "observed_positions": 134,
+          "rmse": 239.45840144853503,
+          "mae": 195.80252821835197
+        },
+        {
+          "participant": 24,
+          "windows": 13,
+          "observed_positions": 1862,
+          "rmse": 159.93046782671195,
+          "mae": 120.27586622281679
+        },
+        {
+          "participant": 25,
+          "windows": 17,
+          "observed_positions": 2395,
+          "rmse": 199.96365285418224,
+          "mae": 149.19244396267902
+        },
+        {
+          "participant": 26,
+          "windows": 27,
+          "observed_positions": 3760,
+          "rmse": 129.92832165212795,
+          "mae": 103.22414234116684
+        },
+        {
+          "participant": 27,
+          "windows": 3,
+          "observed_positions": 400,
+          "rmse": 194.23535579376633,
+          "mae": 159.0636467516432
+        },
+        {
+          "participant": 28,
+          "windows": 46,
+          "observed_positions": 6863,
+          "rmse": 201.31245898667314,
+          "mae": 157.62696267504126
+        },
+        {
+          "participant": 30,
+          "windows": 25,
+          "observed_positions": 3613,
+          "rmse": 96.48139141709505,
+          "mae": 75.96068302387293
+        },
+        {
+          "participant": 32,
+          "windows": 35,
+          "observed_positions": 5044,
+          "rmse": 202.73438876124882,
+          "mae": 158.79306550740438
+        },
+        {
+          "participant": 33,
+          "windows": 46,
+          "observed_positions": 7092,
+          "rmse": 87.07454782938424,
+          "mae": 67.66990448951427
+        },
+        {
+          "participant": 34,
+          "windows": 12,
+          "observed_positions": 1743,
+          "rmse": 85.18296166399851,
+          "mae": 69.25712316374869
+        },
+        {
+          "participant": 35,
+          "windows": 9,
+          "observed_positions": 1247,
+          "rmse": 136.2452668243523,
+          "mae": 110.42469328166707
+        },
+        {
+          "participant": 36,
+          "windows": 38,
+          "observed_positions": 5730,
+          "rmse": 116.10711409936131,
+          "mae": 89.0264254240771
+        }
+      ]
+    }
+  },
+  "vae_seed_mean_test_rmse": 146.08862877058456,
+  "vae_seed_sd_test_rmse": 6.916406330685354
+}

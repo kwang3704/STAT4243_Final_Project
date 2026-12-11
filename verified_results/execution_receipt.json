@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-11T14:06:54.052545+00:00",
+  "finished_utc": "2026-12-11T14:08:30.320285+00:00",
+  "execution_environment": "Google Colab",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cpu",
+    "numba": "0.64.0"
+  },
+  "repository_archive_sha256": "3df06f7ffe5e60502f56989b8188c33c4d011bbfa3e2bd01d796e346736d6299",
+  "report_pdf_sha256": "e5f93f96e45f5d3541ba85a6c7b286953077e36e05c93078857c5edaf85bbc3f",
+  "saved_empirical_verification": "passed",
+  "saved_simulation_verification": "passed",
+  "empirical_retraining_requested": false,
+  "empirical_retraining_completed": false,
+  "simulation_retraining_requested": false,
+  "simulation_retraining_completed": false,
+  "report_results_source": "archived saved outputs; independent numerical verification",
+  "commands": [
+    {
+      "label": "install_verification",
+      "arguments": [
+        "/usr/bin/python3",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "/content/pupil_project_910znmdr/pupil-dynamics-course-project/requirements-figures.txt"
+      ],
+      "returncode": 0,
+      "seconds": 2.327,
+      "log": "execution_logs/install_verification.log"
+    },
+    {
+      "label": "integrity_before",
+      "arguments": [
+        "/usr/bin/python3",
+        "scripts/check_integrity.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.218,
+      "log": "execution_logs/integrity_before.log"
+    },
+    {
+      "label": "empirical_verification",
+      "arguments": [
+        "/usr/bin/python3",
+        "scripts/verify_results.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.368,
+      "log": "execution_logs/empirical_verification.log"
+    },
+    {
+      "label": "simulation_verification",
+      "arguments": [
+        "/usr/bin/python3",
+        "scripts/verify_simulation_results.py"
+      ],
+      "returncode": 0,
+      "seconds": 19.449,
+      "log": "execution_logs/simulation_verification.log"
+    },
+    {
+      "label": "empirical_export",
+      "arguments": [
+        "/usr/bin/python3",
+        "scripts/export_results.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.371,
+      "log": "execution_logs/empirical_export.log"
+    },
+    {
+      "label": "integrity_after",
+      "arguments": [
+        "/usr/bin/python3",
+        "scripts/check_integrity.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.476,
+      "log": "execution_logs/integrity_after.log"
+    }
+  ]
+}

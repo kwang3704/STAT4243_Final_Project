@@ -1,0 +1,6 @@
+model,train_rmse,validation_rmse,test_rmse,metric,units,train_validation_source,test_source
+masked_rank4,88.62728209037252,120.07184793410114,105.48097828568639,participant-macro observed-input reconstruction RMSE,recorded arbitrary pupil units,archived metrics.json,recomputed from saved reconstruction arrays
+ppca,88.35015875418117,119.58371547226746,105.10260424428861,participant-macro observed-input reconstruction RMSE,recorded arbitrary pupil units,archived metrics.json,recomputed from saved reconstruction arrays
+vae_mlp_seed17,114.07670751846533,158.47585446614474,142.60067483958764,participant-macro observed-input reconstruction RMSE,recorded arbitrary pupil units,archived metrics.json,recomputed from saved reconstruction arrays
+vae_mlp_seed29,112.26128448238168,157.28967292001363,141.61068404237966,participant-macro observed-input reconstruction RMSE,recorded arbitrary pupil units,archived metrics.json,recomputed from saved reconstruction arrays
+vae_mlp_seed43,118.63180900903679,159.36002451754817,154.05452742978642,participant-macro observed-input reconstruction RMSE,recorded arbitrary pupil units,archived metrics.json,recomputed from saved reconstruction arrays
